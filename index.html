@@ -1351,11 +1351,11 @@ async function githubUploadPhoto(filename, base64data, year) {
 
 async function githubLoadPhotos(year) {
   try {
-    const res = await fetch(
-      `https://api.github.com/repos/${GITHUB.owner}/${GITHUB.repo}/contents/photos/${year}`,
-      { headers: Object.assign({ 'Accept': 'application/vnd.github.v3+json' }, getToken() ? { 'Authorization': `token ${getToken()}` } : {}) }
-    );
-    if (!res.ok) return [];
+    const url = `https://api.github.com/repos/${GITHUB.owner}/${GITHUB.repo}/contents/photos/${year}?t=${Date.now()}`;
+    const H = { 'Accept': 'application/vnd.github.v3+json' };
+    let res = getToken() ? await fetch(url, { headers: Object.assign({ 'Authorization': `token ${getToken()}` }, H) }) : null;
+    if (!res || !res.ok) res = await fetch(url, { headers: H }); // token 失效時改用匿名讀取
+    if (!res.ok) { console.warn('album load', year, res.status); return []; }
     const files = await res.json();
     return files.filter(f => /\.(jpg|jpeg|png|gif|heic|webp)$/i.test(f.name))
                 .map(f => ({
@@ -1802,7 +1802,7 @@ async function init() {
   renderChecklist();
 
   // 若 session 已有 token（上次已啟用），自動恢復並載相簿
-  const savedTok = sessionStorage.getItem('gh_tok');
+  const savedTok = (window.SECRETS && SECRETS.token) || sessionStorage.getItem('gh_tok');
   if (savedTok) {
     GITHUB.token = savedTok;
     await _loadAlbumFromGitHub();

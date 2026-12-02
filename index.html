@@ -1353,7 +1353,7 @@ async function githubLoadPhotos(year) {
   try {
     const res = await fetch(
       `https://api.github.com/repos/${GITHUB.owner}/${GITHUB.repo}/contents/photos/${year}`,
-      { headers: { 'Authorization': `token ${getToken()}`, 'Accept': 'application/vnd.github.v3+json' } }
+      { headers: Object.assign({ 'Accept': 'application/vnd.github.v3+json' }, getToken() ? { 'Authorization': `token ${getToken()}` } : {}) }
     );
     if (!res.ok) return [];
     const files = await res.json();
@@ -1807,9 +1807,8 @@ async function init() {
     GITHUB.token = savedTok;
     await _loadAlbumFromGitHub();
   } else {
-    // 無 token，只顯示空相簿佔位
-    renderAlbum('2025');
-    renderAlbum('2027');
+    // 未登入也能看（公開 repo，匿名讀取）
+    await _loadAlbumFromGitHub();
   }
 }
 

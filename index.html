@@ -2351,12 +2351,13 @@ function renderMap() {
 
 // ── 沖繩食光：餐廳介紹 ──
 const FOODS = [
-  { id:'yuinagu', when:'DAY 01 · 3/18 晚餐 19:30', cat:'Okinawan Folk Izakaya', name:'民謠居酒屋 ゆいなぐ', short:'一邊聽三線民謠、一邊喝 Orion 啤酒配沖繩料理，從民宿走路就到。',
-    intro:'名護在地的民謠居酒屋，晚上有三線民謠現場表演，適合第一晚放鬆喝一杯。民宿走路就到，大家都可以喝酒不用找人開車。',
-    info:[['地址','名護市世冨慶 438-3'],['電話','0980-43-6370'],['時間','晚間營業（實際時間與表演場次請先確認）'],['預算','每人約 ¥3,000–5,000'],['交通','oasis house 步行']],
-    must:['沖繩料理配泡盛或 Orion 啤酒','民謠表演時段可以跟著一起拍手、跳カチャーシー'],
-    tips:['⚠️ 需先訂位（5 人），順便問表演場次與是否另收表演費','店家 IG 才開不久（2025/5），出發前再確認營業時間'],
-    imgs:[], src:'https://www.instagram.com/yuinagu.20250501/', srcName:'店家 Instagram' },
+  { id:'yuinagu', when:'DAY 01 · 3/18 晚餐 19:30', cat:'Okinawan Folk Live Izakaya', name:'民謠居酒屋 ゆいなぐ', short:'每晚三場沖繩民謠現場表演，會邀客人一起跳舞，從民宿走路就到。',
+    intro:'名護的民謠 Live 居酒屋，每天晚上有三場沖繩民謠表演，最後還會邀大家一起跳カチャーシー。民宿走路就到，第一晚大家都可以放心喝。',
+    info:[['地址','名護市世冨慶 438-3'],['電話','0980-43-6370（日語）'],['時間','週四 17:30–23:00（料理 L.O. 22:00）'],['公休','週三'],['表演','19:00、20:10、21:20（週末另有 22:00）'],['費用','表演費每人 ¥1,000＋小菜費 ¥300'],['套餐','¥5,000／人：5 道菜＋2 小時喝到飽'],['預算','每人約 ¥3,000–4,000（單點）'],['交通','oasis house 步行；店後巷也有停車位']],
+    must:['名護沖繩麵（配三層肉）','章魚飯','炭火燒海鮮','海葡萄'],
+    tips:['⚠️ 可線上預約，5 人建議先訂','想看第一場 19:00，可以把訂位提前到 18:30','5 人都想喝的話，¥5,000 喝到飽套餐最划算','可刷卡、電子支付'],
+    imgs:['https://tblg.k-img.com/restaurant/images/Rvw/311522/640x640_rect_255f2bc2102387e353bd32c01f4c0773.jpg','https://tblg.k-img.com/restaurant/images/Rvw/311522/640x640_rect_e2e7c82c5bc28ffe3e13687d77b65242.jpg','https://tblg.k-img.com/restaurant/images/Rvw/311522/640x640_rect_c1e8cc8563f8bc1696336b786baa9ebc.jpg','https://tblg.k-img.com/restaurant/images/Rvw/393227/640x640_rect_3196cf5d52316b9e28e9740228ba1eb0.jpg','https://tblg.k-img.com/restaurant/images/Rvw/311522/640x640_rect_878a3816da56a979d2ea76519bece5d3.jpg','https://tblg.k-img.com/restaurant/images/Rvw/311522/640x640_rect_1290960aeda4cfa9379722800841e182.jpg'],
+    src:'https://tabelog.com/tw/okinawa/A4702/A470201/47033380/', srcName:'Tabelog' },
   { id:'aw', when:'DAY 02 · 3/19 午餐 13:00', cat:'American Burger', name:'A&W 美濱店', short:'沖繩限定的美式速食，必喝麥根沙士、必點炸薯圈，就在美國村旁邊。',
     intro:'A&W 是沖繩才有的美式連鎖速食，從美軍統治時期就開到現在。美濱店在北谷美國村附近，吃完可以順便逛一下。',
     info:[['地址','北谷町美浜 2-5-5'],['電話','098-936-9005'],['時間','08:00–01:00'],['預算','每人約 ¥1,000–1,500']],

@@ -764,6 +764,43 @@
   #bottom-tab .tab-btn { color:#8a9a97 !important; }
   #bottom-tab .tab-btn.active { color: var(--ink) !important; }
   .sec-lock { color: var(--accent); font-weight:700; }
+  /* ── 沖繩食光 ── */
+  .food-grid { display:grid; grid-template-columns: repeat(3,1fr); gap: 22px; }
+  .food-card { cursor:pointer; background:#fffdf8; border:1px solid var(--line); transition: transform .2s; }
+  .food-card:hover { transform: translateY(-3px); }
+  .food-card .fc-img { position:relative; height: 220px; overflow:hidden; background:#cfdcd8; }
+  .food-card .fc-img img { width:100%; height:100%; object-fit:cover; display:block; transition: transform .4s; }
+  .food-card:hover .fc-img img { transform: scale(1.05); }
+  .food-card .fc-when { position:absolute; left:0; top:0; background: var(--ink); color:#fff; font-size:11px; letter-spacing:.14em; padding:.35rem .7rem; }
+  .food-card .fc-body { padding: 1rem 1.1rem 1.2rem; }
+  .food-card .fc-cat { font-size:11px; letter-spacing:.18em; color: var(--accent); font-weight:700; text-transform:uppercase; }
+  .food-card h3 { font-family: Georgia,'Noto Serif TC',serif; font-weight:400; font-size:1.35rem; margin:.25rem 0 .35rem; color: var(--ink); }
+  .food-card p { font-size:.85rem; color:#536763; margin:0; line-height:1.6; }
+  .food-card .fc-more { margin-top:.7rem; font-size:.8rem; color: var(--accent); font-weight:700; }
+  .food-ph { width:100%; height:100%; display:flex; align-items:center; justify-content:center; font-size:3rem; background: linear-gradient(135deg,#163d43,#2c6a70); color:#fff; }
+  #food-modal { position:fixed; inset:0; background: rgba(9,30,34,.6); z-index: 3000; display:none; align-items:flex-end; justify-content:center; }
+  #food-modal.open { display:flex; }
+  #food-modal .fm-box { background: var(--paper); width: min(820px,100%); max-height: 92vh; overflow:auto; position:relative; }
+  @media (min-width: 700px) { #food-modal { align-items:center; } }
+  #food-modal .fm-close { position:sticky; top:0; float:right; margin: .6rem; width:38px; height:38px; border:0; background: var(--ink); color:#fff; font-size:1.2rem; cursor:pointer; z-index:2; }
+  #food-modal .fm-hero { width:100%; height: 300px; object-fit:cover; display:block; }
+  #food-modal .fm-thumbs { display:flex; gap:6px; padding: 6px; overflow-x:auto; background:#eee9df; }
+  #food-modal .fm-thumbs img { width: 96px; height: 70px; object-fit:cover; cursor:pointer; opacity:.7; flex-shrink:0; }
+  #food-modal .fm-thumbs img.on { opacity:1; outline: 2px solid var(--accent); }
+  #food-modal .fm-body { padding: 1.4rem 1.6rem 2rem; }
+  #food-modal h2 { font-family: Georgia,'Noto Serif TC',serif; font-weight:400; font-size: 2rem; margin:.3rem 0 .6rem; color: var(--ink); }
+  #food-modal .fm-intro { color:#536763; line-height:1.8; }
+  #food-modal table { width:100%; border-collapse:collapse; margin: 1rem 0; font-size:.9rem; }
+  #food-modal th { text-align:left; width: 6.5rem; color:#627471; font-weight:600; padding:.45rem 0; vertical-align:top; border-bottom:1px solid var(--line); }
+  #food-modal td { padding:.45rem 0; border-bottom:1px solid var(--line); }
+  #food-modal h4 { font-size:.8rem; letter-spacing:.18em; color: var(--accent); margin: 1.2rem 0 .4rem; }
+  #food-modal ul { margin:0; padding-left:1.2rem; line-height:1.8; font-size:.92rem; }
+  #food-modal .fm-links { display:flex; gap:.6rem; flex-wrap:wrap; margin-top:1.2rem; }
+  #food-modal .fm-links a { border:1px solid var(--ink); padding:.5rem .9rem; font-size:.85rem; color: var(--ink); text-decoration:none; }
+  #food-modal .fm-links a.pri { background: var(--ink); color:#fff; }
+  #food-modal .fm-credit { font-size:.75rem; color:#8a9a97; margin-top: 1rem; }
+  @media (max-width: 760px) { .food-grid { grid-template-columns: 1fr 1fr; gap:12px; } .food-card .fc-img { height: 140px; } .food-card h3 { font-size:1.05rem; } .food-card p { display:none; } #food-modal .fm-hero { height: 220px; } }
+
   @media (max-width:650px){ .feat-head p{display:none} .feat-head h2{font-size:28px} }
 </style>
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
@@ -777,6 +814,7 @@
   <button onclick="showSection('itinerary')" data-nav="itinerary">行程規劃</button>
   <button onclick="showSection('tripmap')" data-nav="tripmap">路線地圖</button>
   <button onclick="showSection('map')" data-nav="map">景點導航</button>
+  <button onclick="showSection('food')" data-nav="food">美食</button>
   <button onclick="showSection('weather')" data-nav="weather">天氣</button>
   <button onclick="showSection('album')" data-nav="album">相簿分享</button>
   <div id="cloud-nav-wrap" style="display:none;margin-right:0.25rem">
@@ -816,6 +854,7 @@
 <div id="more-menu" style="display:none;position:fixed;bottom:64px;left:0;right:0;z-index:99;
   background:#00547A;border-top:1px solid rgba(255,255,255,0.2);padding:0.5rem 0">
   <button onclick="showSection('map');closeMoreMenu()" class="more-menu-btn">🗺 景點地圖</button>
+  <button onclick="showSection('food');closeMoreMenu()" class="more-menu-btn">🍽 沖繩食光</button>
   <button onclick="showSection('album');closeMoreMenu()" class="more-menu-btn">📷 相簿</button>
   <button onclick="openAuth();closeMoreMenu()" class="more-menu-btn" id="more-login-btn">🔐 登入</button>
   <button onclick="activateCloud();closeMoreMenu()" class="more-menu-btn" id="more-cloud-btn" style="display:none">☁️ 啟用雲端</button>
@@ -933,6 +972,7 @@
     <div class="quick-row">
       <button class="quick-item" onclick="showSection('itinerary')"><div class="quick-icon">🗓</div><span>行程規劃</span></button>
       <button class="quick-item" onclick="showSection('map')"><div class="quick-icon">📍</div><span>景點導航</span></button>
+      <button class="quick-item" onclick="showSection('food')"><div class="quick-icon">🍽</div><span>沖繩食光</span></button>
       <button class="quick-item" onclick="showSection('album')"><div class="quick-icon">📷</div><span>旅拍相簿</span></button>
       <button class="quick-item" onclick="document.getElementById('stay-car').scrollIntoView({behavior:'smooth'})"><div class="quick-icon">🛏</div><span>住宿資訊</span></button>
       <button class="quick-item" onclick="document.getElementById('stay-car').scrollIntoView({behavior:'smooth'})"><div class="quick-icon">🚙</div><span>租車自駕</span></button>
@@ -1066,6 +1106,15 @@
 </section>
 
 <!-- ══════════════ WEATHER ══════════════ -->
+<section id="food">
+  <div class="page-inner">
+    <div class="section-title" data-eyebrow="03 / Taste">沖繩食光</div>
+    <p style="color:#627471;font-size:.9rem;margin:-.4rem 0 1.6rem">這趟選好的 6 間餐廳，點卡片看介紹、菜單和訂位資訊。</p>
+    <div class="food-grid" id="food-grid"></div>
+  </div>
+</section>
+<div id="food-modal" onclick="if(event.target===this)closeFood()"><div class="fm-box" id="fm-box"></div></div>
+
 <section id="weather">
   <div class="page-inner">
     <div class="section-title" data-eyebrow="04 / Weather">海島天氣</div>
@@ -1746,6 +1795,7 @@ async function init() {
   renderMembers();
   renderItinerary();
   renderMap();
+  renderFood();
   wishes = (await storeGet('wishes_609')) || [];
   renderWishes();
   renderLogs();
@@ -2297,6 +2347,84 @@ function renderMap() {
   `).join('');
   loadSpotImages();
 }
+
+
+// ── 沖繩食光：餐廳介紹 ──
+const FOODS = [
+  { id:'yuinagu', when:'DAY 01 · 3/18 晚餐 19:30', cat:'Okinawan Folk Izakaya', name:'民謠居酒屋 ゆいなぐ', short:'一邊聽三線民謠、一邊喝 Orion 啤酒配沖繩料理，從民宿走路就到。',
+    intro:'名護在地的民謠居酒屋，晚上有三線民謠現場表演，適合第一晚放鬆喝一杯。民宿走路就到，大家都可以喝酒不用找人開車。',
+    info:[['地址','名護市世冨慶 438-3'],['電話','0980-43-6370'],['時間','晚間營業（實際時間與表演場次請先確認）'],['預算','每人約 ¥3,000–5,000'],['交通','oasis house 步行']],
+    must:['沖繩料理配泡盛或 Orion 啤酒','民謠表演時段可以跟著一起拍手、跳カチャーシー'],
+    tips:['⚠️ 需先訂位（5 人），順便問表演場次與是否另收表演費','店家 IG 才開不久（2025/5），出發前再確認營業時間'],
+    imgs:[], src:'https://www.instagram.com/yuinagu.20250501/', srcName:'店家 Instagram' },
+  { id:'aw', when:'DAY 02 · 3/19 午餐 13:00', cat:'American Burger', name:'A&W 美濱店', short:'沖繩限定的美式速食，必喝麥根沙士、必點炸薯圈，就在美國村旁邊。',
+    intro:'A&W 是沖繩才有的美式連鎖速食，從美軍統治時期就開到現在。美濱店在北谷美國村附近，吃完可以順便逛一下。',
+    info:[['地址','北谷町美浜 2-5-5'],['電話','098-936-9005'],['時間','08:00–01:00'],['預算','每人約 ¥1,000–1,500']],
+    must:['麥根沙士 Root Beer（喝完可以免費續杯）','炸薯圈 Curly Fries','莫札瑞拉起司漢堡、軟起司漢堡'],
+    tips:['美國村附近人多，中午可能要排隊','官網不定期有優惠券，注意適用分店'],
+    imgs:['https://www.huihuifun.com/wp-content/uploads/2020/02/00010_02_okinawa-awrestaurants-shop.jpeg','https://www.huihuifun.com/wp-content/uploads/2020/02/00010_04_okinawa-awrestaurants-meals.jpeg','https://www.huihuifun.com/wp-content/uploads/2020/02/00010_05_okinawa-awrestaurants-meals-hamburger.jpg','https://www.huihuifun.com/wp-content/uploads/2020/02/00010_07_okinawa-awrestaurants-meals-french-fries.jpeg','https://www.huihuifun.com/wp-content/uploads/2020/02/00010_08_okinawa-awrestaurants-meals-root-beer.jpeg'],
+    src:'https://huihuifun.com/aw-hamburger/', srcName:'huihuifun 部落格' },
+  { id:'yumemaru', when:'DAY 02 · 3/19 晚餐 18:30', cat:'Yakiniku Buffet', name:'燒肉夢丸 豐崎 TOMITON 店', short:'不限時燒肉吃到飽，三種方案 50–100 道菜，平板點餐，離民宿很近。',
+    intro:'豐崎 TOMITON 購物區裡的燒肉吃到飽，不限用餐時間，用手機掃 QR Code 點餐。牛小排、厚切牛舌、奶油蝦都很受歡迎。',
+    info:[['地址','豐見城市豐崎 1-411-1（TOMITON）'],['電話','098-995-9880'],['時間','11:00–22:30（最後入店 22:00）'],['方案','梅夢 ¥3,800（50 品）／竹夢 ¥4,600（90 品）／松夢 ¥5,500（100 品）'],['喝到飽','另加購，100 分鐘 ¥5,000 起（含餐）'],['停車','與商場共用，免費']],
+    must:['霜降牛小排','厚切牛舌','奶油蝦','韭蔥飯'],
+    tips:['⚠️ 需訂位（5 人），可從官網預約','建議選「竹夢」，CP 值最高','辛口辣醬很辣，先小口試'],
+    imgs:['https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhY3d1JlsCWgiyteu_58t_RLV8x7Tvef-o2m47Wsfi2Axp9Y3vkl_WWC3Uub153NBXZ6M3sG-PZavEdSoCt_4NBy1yynpXvHcfmVaKfBJLo9ZZoFoPzREQd06_rnVeHkgO_y16tq2dJ86_hRqWYLkLoPH9RMmsRv-tZbT-15PcqVeXc9jd7REi01qpiDAll/s1200/a-001.jpg','https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhuwTeJrXSm-1uOh0I-xnDHepM0Mhjsc8d3F-rCyx5TRdBy2LfuNTWpE6xlxxVIdT3b7NN9k3J76qHEb-DlxCmEsSTSFgnnCDIuxPsUIBt6SpQLh52PdSxwT4lSrVmAd5CYGO0jx0xtRXsCA0Rontt_nvKo9lEJJjls3EnDCQYo-leXqUtaXMgFutgyHWTH/s1200/a-018.jpg','https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjDtKnwJuFQM3SgYrs8KgPjGZH4tTYxHSKdenTq4M_ZQOStUq1lYCAGCenYGFqLs0zvejfeyakjIOQjIk8mJWG4ngXFOIwe1med9pUsLHK4SJ6et1s3brOvbShbxB0w8S2wwqggBsFBAXpcz6Y0cTw2SA9xcw7NcsZH0ehCcpeQb4j6CtfTAlmdT6q0nepu/s1200/a-023.jpg','https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEinjoPg1tPZAjKHNGQ5EGs4pKl5PiSeZcGPigih_1VgAhMpf5_P86y7d7z5ltGalNuoeK9Y0pbXuD6J72FX6Xe7-qxK7AlXOdzSQZNwhv_TbpBmUREr2SgFPvddjmW6vqg53bgs911aDIY26yBXzqhyAj7asJ5H0-raiiLsKXRU3Fn8352BWvo-9gkO39CQ/s1200/a-029.jpg','https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEg2iwDlv3grNfxrtt0cEvDQk6v4OHfv1V6sDmsMOM4RR8lPYi-dwK005QmkScmJeJrRJggK9kaAjPPQTDC3sequA9f_XHDXDIAnlhxLPpLdaOrgbTpf9Xh_Gg8NAEnDH2kKFii0GgeOr0mS7K7kI-Cxd-YdaNORjtMoPbOxOTPaS9XJCnnaDcZ87StQLSBj/s1200/a-004.jpg','https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEj0V-nw2bn0BP-MF5mEMT2Yc8pLdCpGBzTYaAyrPUY4T5FffwrUnvciQtX_yHK1u1-STzntS4alEqSzmTwW5BuTlEXVIn2-XbeOVua8oaflqm8EPLv3dR3S4qSyT4FuedvELE6wVDNovm6yC3snDw4jIHwFPrsjSczPZog0EQq0lEHR5JV6PFK7ZTW8EOMg/s1200/a-002.jpg'],
+    src:'https://familypapago.blogspot.com/2026/02/blog-post.html', srcName:'familypapago 部落格' },
+  { id:'udun', when:'DAY 03 · 3/20 午餐 13:20', cat:'Ryukyu Cuisine', name:'首里茶房 美里うどぅん', short:'首里城旁的琉球料理茶房，午餐吃沖繩麵和琉球定食。',
+    intro:'就在首里城附近，以琉球宮廷料理和沖繩麵為主的茶房。逛完首里城、西來院後走過去吃午餐剛好。',
+    info:[['地址','那霸市首里當藏町 2-13'],['電話','098-894-4177'],['時間','週五・六：11:00–16:00、17:30–21:00（午餐 L.O. 15:00）'],['預算','午餐每人約 ¥1,000–2,000'],['預約','可預約（電話以日語為主）']],
+    must:['豚骨沖繩麵（午餐推薦）','美里御殿そば','美里うどぅん定食'],
+    tips:['3/20 是日本連假，建議先打電話預約','吃完步行回首里城停車場'],
+    imgs:['https://tblg.k-img.com/restaurant/images/Rvw/311124/640x640_rect_4e83095f9070162d9189190e773943c3.jpg','https://tblg.k-img.com/restaurant/images/Rvw/311124/640x640_rect_4a1f36e3cd881bb0bf3bd8e89dff9792.jpg','https://tblg.k-img.com/restaurant/images/Rvw/393908/640x640_rect_df8ab95a3b88c6956be11bfbadff57b9.jpg','https://tblg.k-img.com/restaurant/images/Rvw/311124/640x640_rect_88a24269b2021862bab7ffa60133233d.jpg','https://tblg.k-img.com/restaurant/images/Rvw/339500/640x640_rect_0c4dbf50bdf3e8f91dc0628ebc066720.jpg'],
+    src:'https://tabelog.com/tw/okinawa/A4701/A470102/47033436/', srcName:'Tabelog' },
+  { id:'danbo', when:'DAY 03 · 3/20 晚餐 17:00', cat:'Hakata Ramen', name:'拉麵 暖暮 糸滿店', short:'九州拉麵總選舉第一名的博多豚骨拉麵，糸滿店人比較少、有停車場。',
+    intro:'來自九州的人氣博多豚骨拉麵。那霸市區店常大排長龍，糸滿店相對好排，自駕也方便。',
+    info:[['地址','糸滿市阿波根 1556-1'],['電話','098-995-3969'],['時間','11:00–24:00'],['預算','每人約 ¥1,000–1,500'],['點餐','門口售票機買餐券']],
+    must:['暖暮拉麵（豚骨）¥830','博多一口餃子','加點糖心蛋、海苔'],
+    tips:['準備零錢或千元鈔買餐券','麵的硬度、辣醬量可以自己調'],
+    imgs:['https://pimg.1px.tw/martin0912/1746795987-70672524-g.jpg','https://pimg.1px.tw/martin0912/1746796151-3414799022-g.jpg','https://pimg.1px.tw/martin0912/1746796158-828778138-g.jpg','https://pimg.1px.tw/martin0912/1746796158-2190419310-g.jpg','https://pimg.1px.tw/martin0912/1746796165-1360969291-g.jpg'],
+    src:'https://martin0912.pixnet.net/blog/posts/2036747776', srcName:'martin0912 部落格' },
+  { id:'karakara', when:'DAY 04 · 3/21 晚餐 18:30', cat:'Okinawa Veggie Buffet', name:'沖繩菜園自助餐 Karakara', short:'沖繩家常菜自助餐，沖繩豬腳、塔可飯、咖哩吃到飽，在 ASHIBINAA Outlet。',
+    intro:'位在豐崎 ASHIBINAA Outlet 的沖繩家常菜自助餐，有沖繩豬腳、塔可飯、咖哩、炸物、甜點和冰淇淋。還車後最後一晚輕鬆吃。',
+    info:[['地址','豐見城市豐崎 1-1193（ASHIBINAA Outlet）'],['電話','098-840-2280'],['時間','11:00–22:00'],['價格','晚餐大人 ¥2,398（含稅）'],['交通','從民宿步行或叫車（還車後）']],
+    must:['沖繩醬油豬腳','自己做塔可飯','日式咖哩、冰淇淋'],
+    tips:['⚠️ 建議訂位（5 人）','價格為 2025 年資料，出發前再確認'],
+    imgs:['https://bigsharkgogogo.tw/wp-content/uploads/2025/06/okinawavegbuffet.webp','https://bigsharkgogogo.tw/wp-content/uploads/2025/06/okinawavegbuffet-25.webp','https://bigsharkgogogo.tw/wp-content/uploads/2025/06/okinawavegbuffet-26.webp','https://bigsharkgogogo.tw/wp-content/uploads/2025/06/okinawavegbuffet-16.webp','https://bigsharkgogogo.tw/wp-content/uploads/2025/06/okinawavegbuffet-27.webp'],
+    src:'https://bigsharkgogogo.tw/karakara-ashibina/', srcName:'大鯊魚 部落格' },
+];
+function foodImg(src, cls) { return src ? `<img src="${src}" referrerpolicy="no-referrer" loading="lazy" alt="" ${cls?`class="${cls}"`:''} onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'food-ph',textContent:'🍽'}))">` : `<div class="food-ph">🎶</div>`; }
+function renderFood() {
+  const g = document.getElementById('food-grid'); if (!g) return;
+  g.innerHTML = FOODS.map((f,i) => `<div class="food-card" onclick="openFood(${i})">
+    <div class="fc-img">${foodImg(f.imgs[0])}<span class="fc-when">${f.when}</span></div>
+    <div class="fc-body"><div class="fc-cat">${f.cat}</div><h3>${f.name}</h3><p>${f.short}</p><div class="fc-more">看介紹 →</div></div></div>`).join('');
+}
+function openFood(i) {
+  const f = FOODS[i];
+  const q = encodeURIComponent(f.name.replace(/^.*?：/,''));
+  document.getElementById('fm-box').innerHTML = `<button class="fm-close" onclick="closeFood()">✕</button>
+    ${f.imgs.length ? `<img class="fm-hero" id="fm-hero" src="${f.imgs[0]}" referrerpolicy="no-referrer" alt="" onerror="this.style.display='none'">
+      <div class="fm-thumbs">${f.imgs.map((u,k)=>`<img src="${u}" referrerpolicy="no-referrer" class="${k?'':'on'}" onerror="this.remove()" onclick="document.getElementById('fm-hero').src=this.src;this.parentNode.querySelectorAll('img').forEach(x=>x.classList.remove('on'));this.classList.add('on')">`).join('')}</div>`
+      : `<div class="food-ph" style="height:200px">🎶</div>`}
+    <div class="fm-body">
+      <div class="eyebrow">${f.when}</div>
+      <h2>${f.name}</h2>
+      <p class="fm-intro">${f.intro}</p>
+      <table>${f.info.map(r=>`<tr><th>${r[0]}</th><td>${r[1]}</td></tr>`).join('')}</table>
+      <h4>MUST TRY</h4><ul>${f.must.map(x=>`<li>${x}</li>`).join('')}</ul>
+      <h4>TIPS</h4><ul>${f.tips.map(x=>`<li>${x}</li>`).join('')}</ul>
+      <div class="fm-links">
+        <a class="pri" href="https://maps.google.com/?q=${q}" target="_blank" rel="noopener">📍 Google Maps</a>
+        <a href="${f.src}" target="_blank" rel="noopener">📖 看原文介紹</a>
+      </div>
+      <div class="fm-credit">圖片與部分資訊來源：<a href="${f.src}" target="_blank" rel="noopener">${f.srcName}</a>。營業時間、價格以店家最新公告為準。</div>
+    </div>`;
+  document.getElementById('food-modal').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+function closeFood() { document.getElementById('food-modal').classList.remove('open'); document.body.style.overflow = ''; }
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeFood(); });
 
 // ── 景點圖片：自動從維基百科（日文）抓代表圖 ──
 const SPOT_WIKI = {

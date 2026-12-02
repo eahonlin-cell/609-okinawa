@@ -1,0 +1,2769 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>609 沖繩之旅 2027</title>
+<meta name="description" content="609 班級沖繩二刷 2027 行程規劃網站">
+<meta name="theme-color" content="#1E88E5">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Noto+Sans+TC:wght@400;500;700;900&family=Long+Cang&display=swap');
+  :root {
+    --ocean: #0096C7;
+    --ocean-dark: #00547A;
+    --ocean-light: #E0F6FF;
+    --coral: #FF6B35;
+    --coral-light: #FFF0EA;
+    --hibiscus: #E8174A;
+    --sand: #FFFCF7;
+    --sand-dark: #F5EFE6;
+    --teal: #00897B;
+    --teal-light: #E0F5F1;
+    --gold: #FFB300;
+    --gold-light: #FFF8E1;
+    --text: #1A1A2E;
+    --text-muted: #6B6B8A;
+    --white: #FFFFFF;
+    --border: #E2D9CF;
+    --radius: 14px;
+    --nav-h: 58px;
+    --nav-h-mobile: 58px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Nunito', 'Helvetica Neue', 'Noto Sans TC', sans-serif;
+    background: var(--sand); color: var(--text);
+  }
+
+  /* ── NAV ── */
+  :root {
+    --sat: env(safe-area-inset-top, 0px);
+    --sab: env(safe-area-inset-bottom, 0px);
+  }
+  body { padding-top: var(--sat); padding-bottom: var(--sab); }
+  nav {
+    position: sticky; top: 0; z-index: 100;
+    background: linear-gradient(90deg, #00547A 0%, #0096C7 60%, #00BCD4 100%);
+    height: var(--nav-h);
+    display: flex; align-items: center; padding: 0 1rem; gap: 0.25rem;
+    box-shadow: 0 3px 16px rgba(0,100,160,0.35);
+    border-bottom: 2px solid rgba(255,255,255,0.15);
+  }
+  .nav-logo {
+    color: #fff; font-size: 1.05rem; font-weight: 900;
+    letter-spacing: 0.01em; margin-right: auto;
+    text-shadow: 0 1px 6px rgba(0,0,0,0.2);
+    white-space: nowrap;
+  }
+  /* 手機響應式 */
+  @media (max-width: 640px) {
+    #top-nav { display: none !important; }
+    #bottom-tab {
+    display: flex !important;
+    position: fixed !important;
+    top: auto !important;
+    bottom: 0 !important;
+    left: 0 !important;
+    right: 0 !important;
+  }
+    body { padding-bottom: 64px; }
+    .hero { padding: 2rem 1rem 1.5rem; }
+    .hero h1 { font-size: 2rem; }
+    .cd-num { font-size: 2.2rem; }
+    .cd-box { min-width: 70px; padding: 0.9rem 0.75rem; }
+    .countdown-wrap { gap: 0.75rem; }
+    .page-inner { padding: 1.25rem 1rem; }
+  }
+  nav button {
+    background: none; border: none; color: rgba(255,255,255,0.75);
+    font-size: 0.82rem; padding: 0.35rem 0.75rem; border-radius: 6px; cursor: pointer;
+    transition: background 0.15s, color 0.15s; font-family: inherit;
+  }
+  nav button:hover { background: rgba(255,255,255,0.12); color: #fff; }
+  nav button.active { background: var(--coral); color: #fff; }
+  .nav-auth { margin-left: 0.5rem; border-left: 1px solid rgba(255,255,255,0.2); padding-left: 0.75rem; }
+
+  /* ── SECTIONS ── */
+  section { display: none; min-height: calc(100vh - var(--nav-h)); }
+  section.active { display: block; }
+  .page-inner { max-width: 900px; margin: 0 auto; padding: 2rem 1.25rem; }
+  #itinerary { background: linear-gradient(180deg, #F0FAFF 0%, var(--sand) 100%); }
+  #map { background: linear-gradient(180deg, #FFF8F0 0%, var(--sand) 100%); }
+  #wishes { background: linear-gradient(180deg, #F5F0FF 0%, var(--sand) 100%); }
+  #album { background: linear-gradient(180deg, #F0FFF8 0%, var(--sand) 100%); }
+
+  /* ── HERO / COUNTDOWN ── */
+  #home {
+    background:
+      linear-gradient(175deg, #00547A 0%, #0096C7 35%, #00BCD4 60%, #26C6DA 80%, #FF6B35 130%);
+    position: relative; overflow: hidden;
+  }
+  #home::before {
+    content: '';
+    position: absolute; inset: 0;
+    background-image:
+      radial-gradient(ellipse 80% 60% at 50% 120%, rgba(255,107,53,0.45) 0%, transparent 60%),
+      radial-gradient(circle at 10% 30%, rgba(255,179,0,0.2) 0%, transparent 40%),
+      radial-gradient(circle at 90% 20%, rgba(0,188,212,0.3) 0%, transparent 40%);
+    pointer-events: none;
+  }
+  .hero { text-align: center; padding: 3.5rem 1rem 2.5rem; color: #fff; position: relative; z-index: 1; }
+  .hero h1 {
+    font-size: 2.8rem; font-weight: 900; letter-spacing: -0.02em; line-height: 1.1; margin-bottom: 0.4rem;
+    text-shadow: 0 2px 20px rgba(0,0,0,0.25);
+  }
+  .hero .sub { font-size: 1rem; opacity: 0.88; margin-bottom: 2.5rem; font-weight: 600; }
+  .countdown-wrap { display: flex; justify-content: center; gap: 0.75rem; flex-wrap: nowrap; }
+  @media (max-width: 400px) {
+    .countdown-wrap { gap: 0.6rem; }
+    .cd-box { min-width: 64px; padding: 0.75rem 0.6rem; border-radius: 12px; }
+    .cd-num { font-size: 2rem; }
+    .cd-label { font-size: 0.65rem; }
+  }
+  .cd-box {
+    background: rgba(255,255,255,0.18);
+    border: 1.5px solid rgba(255,255,255,0.4); border-radius: 16px;
+    padding: 1rem 0.75rem; min-width: 70px; flex: 1; max-width: 100px; text-align: center;
+    box-shadow: 0 4px 24px rgba(0,0,0,0.12), inset 0 1px 0 rgba(255,255,255,0.3);
+  }
+  .cd-num {
+    font-size: 3rem; font-weight: 900; line-height: 1;
+    text-shadow: 0 2px 8px rgba(0,0,0,0.2);
+  }
+  .cd-label { font-size: 0.7rem; opacity: 0.8; margin-top: 0.4rem; letter-spacing: 0.12em; text-transform: uppercase; font-weight: 700; }
+  .hero-tags { margin-top: 2rem; display: flex; justify-content: center; gap: 0.5rem; flex-wrap: wrap; }
+  .tag {
+    background: rgba(255,255,255,0.2); border: 1.5px solid rgba(255,255,255,0.45);
+    color: #fff; font-size: 0.78rem; padding: 0.32rem 0.9rem; border-radius: 20px;
+    font-weight: 700; letter-spacing: 0.02em;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+  }
+  .home-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; margin-top: 2rem; }
+  .home-card {
+    background: var(--white);
+    border-radius: 18px;
+    border: 2px solid rgba(0,150,199,0.12);
+    padding: 1.5rem 1.25rem; text-align: center; cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
+    box-shadow: 0 2px 12px rgba(0,100,160,0.07);
+  }
+  .home-card:hover {
+    transform: translateY(-5px) scale(1.02);
+    box-shadow: 0 12px 32px rgba(0,100,160,0.18);
+    border-color: rgba(0,150,199,0.35);
+  }
+  .home-card .icon { font-size: 2.4rem; margin-bottom: 0.6rem; display: block; }
+  .home-card h3 { font-size: 1rem; font-weight: 800; color: var(--ocean-dark); }
+  .home-card p { font-size: 0.78rem; color: var(--text-muted); margin-top: 0.3rem; font-weight: 600; }
+
+  /* ── WEATHER ── */
+  .weather-city-card { background: var(--white); border-radius: 18px; overflow: hidden; border: 1.5px solid rgba(0,150,199,0.15); box-shadow: 0 4px 20px rgba(0,100,160,0.1); }
+  .wx-city-header { padding: 1.25rem 1.5rem; display: flex; justify-content: space-between; align-items: center; color: #fff; }
+  .wx-city-name { font-size: 1.1rem; font-weight: 900; }
+  .wx-city-sub { font-size: 0.75rem; opacity: 0.8; margin-top: 0.2rem; font-weight: 600; }
+  .wx-now-temp { font-size: 2.8rem; font-weight: 900; line-height: 1; text-shadow: 0 2px 8px rgba(0,0,0,0.2); }
+  .wx-now-row { display: flex; gap: 1rem; padding: 0.9rem 1.25rem; background: var(--sand); border-bottom: 1px solid var(--border); flex-wrap: wrap; }
+  .wx-now-item { font-size: 0.85rem; font-weight: 700; color: var(--text); display: flex; align-items: center; gap: 0.3rem; }
+  .wx-icon { font-size: 1.2rem; }
+  .wx-forecast { display: flex; overflow-x: auto; padding: 0.75rem 1rem; gap: 0.5rem; }
+  .wx-day { min-width: 70px; text-align: center; padding: 0.6rem 0.4rem; border-radius: 10px; background: var(--sand); border: 1px solid var(--border); flex-shrink: 0; }
+  .wx-day-label { font-size: 0.7rem; font-weight: 700; color: var(--text-muted); margin-bottom: 0.3rem; }
+  .wx-day-icon { font-size: 1.4rem; margin: 0.2rem 0; }
+  .wx-day-hi { font-size: 0.82rem; font-weight: 800; color: var(--coral); }
+  .wx-day-lo { font-size: 0.75rem; color: var(--ocean); font-weight: 700; }
+  .wx-day-rain { font-size: 0.65rem; color: var(--teal); font-weight: 700; margin-top: 0.2rem; }
+  .climate-tip { background: var(--sand); border-radius: 12px; padding: 0.9rem; text-align: center; }
+  .ct-icon { font-size: 1.6rem; margin-bottom: 0.3rem; }
+  .ct-label { font-size: 0.7rem; font-weight: 700; color: var(--text-muted); }
+  .ct-val { font-size: 1rem; font-weight: 900; color: var(--ocean-dark); margin: 0.2rem 0; }
+  .ct-note { font-size: 0.72rem; color: var(--text-muted); font-weight: 600; }
+
+  /* ── SHARED COMPONENTS ── */
+  .section-title {
+    font-size: 1.6rem; font-weight: 900; color: var(--ocean-dark);
+    margin-bottom: 1.5rem; display: flex; align-items: center; gap: 0.5rem;
+    border-left: 4px solid var(--coral); padding-left: 0.75rem;
+  }
+  .card { background: var(--white); border-radius: var(--radius); border: 1px solid var(--border); padding: 1.25rem; margin-bottom: 1rem; }
+  .btn { display: inline-flex; align-items: center; gap: 0.4rem; padding: 0.5rem 1.1rem; border-radius: 8px; font-size: 0.85rem; font-weight: 600; cursor: pointer; border: none; transition: background 0.15s; font-family: inherit; }
+  .btn-primary { background: var(--ocean); color: #fff; }
+  .btn-primary:hover { background: var(--ocean-dark); }
+  .btn-secondary { background: var(--sand-dark); color: var(--text); }
+  .btn-secondary:hover { background: var(--border); }
+  .btn-coral { background: var(--coral); color: #fff; }
+  .btn-coral:hover { background: #c54e2a; }
+  .btn-sm { padding: 0.3rem 0.7rem; font-size: 0.78rem; }
+  .badge { display: inline-block; font-size: 0.7rem; font-weight: 600; padding: 0.2rem 0.55rem; border-radius: 20px; }
+  .badge-ocean { background: var(--ocean-light); color: var(--ocean-dark); }
+  .badge-coral { background: var(--coral-light); color: #a84020; }
+  .badge-teal { background: var(--teal-light); color: #0f6054; }
+  .badge-gold { background: var(--gold-light); color: #8a6610; }
+  input, textarea, select { font-family: inherit; font-size: 0.88rem; color: var(--text); }
+  input[type=text], input[type=password], textarea, select {
+    width: 100%; padding: 0.55rem 0.8rem; border: 1px solid var(--border);
+    border-radius: 8px; background: var(--sand); outline: none;
+    transition: border-color 0.15s;
+  }
+  input[type=text]:focus, input[type=password]:focus, textarea:focus, select:focus { border-color: var(--ocean); background: var(--white); }
+  label { font-size: 0.82rem; font-weight: 600; color: var(--text-muted); display: block; margin-bottom: 0.3rem; }
+  .form-group { margin-bottom: 0.9rem; }
+  .flex { display: flex; }
+  .gap-1 { gap: 0.5rem; }
+  .gap-2 { gap: 1rem; }
+  .items-center { align-items: center; }
+  .justify-between { justify-content: space-between; }
+  .mt-1 { margin-top: 0.5rem; }
+  .mt-2 { margin-top: 1rem; }
+  .text-muted { color: var(--text-muted); font-size: 0.82rem; }
+  .text-sm { font-size: 0.82rem; }
+  hr.divider { border: none; border-top: 1px solid var(--border); margin: 1.25rem 0; }
+
+  /* ── AUTH ── */
+  .auth-overlay {
+    display: none; position: fixed; inset: 0; z-index: 200;
+    background: rgba(0,0,0,0.45); align-items: center; justify-content: center;
+  }
+  .auth-overlay.open { display: flex; }
+  .auth-box { background: var(--white); border-radius: 16px; padding: 2rem; width: 340px; max-width: 95vw; }
+  .auth-box h2 { font-size: 1.25rem; font-weight: 700; margin-bottom: 1.5rem; color: var(--ocean-dark); }
+  .user-pill {
+    display: inline-flex; align-items: center; gap: 0.4rem;
+    background: rgba(255,255,255,0.15); border: 1px solid rgba(255,255,255,0.3);
+    color: #fff; border-radius: 20px; padding: 0.25rem 0.75rem; font-size: 0.8rem; cursor: pointer;
+  }
+  .avatar {
+    width: 26px; height: 26px; border-radius: 50%; background: var(--coral);
+    display: inline-flex; align-items: center; justify-content: center;
+    font-size: 0.72rem; font-weight: 700; color: #fff; flex-shrink: 0;
+  }
+
+  /* ── ITINERARY ── */
+  .day-block { margin-bottom: 1.5rem; }
+  .day-header {
+    color: #fff; border-radius: 12px 12px 0 0;
+    padding: 0.85rem 1.2rem; display: flex; justify-content: space-between; align-items: center;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+  }
+  .day-header h3 { font-size: 0.95rem; font-weight: 700; }
+  .day-header .day-sub { font-size: 0.78rem; opacity: 0.8; }
+  .day-body { background: var(--white); border: 1px solid var(--border); border-top: none; border-radius: 0 0 10px 10px; }
+  .itinerary-row {
+    display: grid; grid-template-columns: 72px 1fr;
+    border-bottom: 1px solid var(--sand-dark); padding: 0.65rem 1rem;
+  }
+  .itinerary-row:last-child { border-bottom: none; }
+  .it-time { font-size: 0.8rem; font-weight: 700; color: var(--ocean); padding-top: 0.1rem; }
+  .it-content h4 { font-size: 0.88rem; font-weight: 600; }
+  .it-content p { font-size: 0.76rem; color: var(--text-muted); margin-top: 0.15rem; line-height: 1.5; }
+  .edit-area { display: none; background: var(--sand); border-top: 1px solid var(--border); padding: 1.25rem; }
+  .edit-area.open { display: block; }
+
+  /* ── MAP ── */
+  .map-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1rem; }
+  .map-card {
+    background: var(--white);
+    border: 1.5px solid rgba(0,150,199,0.15); border-radius: 16px; overflow: hidden;
+    transition: transform 0.2s, box-shadow 0.2s;
+    box-shadow: 0 2px 10px rgba(0,100,160,0.06);
+  }
+  .map-card:hover { transform: translateY(-4px); box-shadow: 0 10px 28px rgba(0,100,160,0.15); }
+  .map-img {
+    width: 100%; height: 170px; overflow: hidden;
+    background: linear-gradient(135deg, var(--ocean-light) 0%, rgba(255,107,53,0.08) 100%);
+    display: flex; align-items: center; justify-content: center; font-size: 3rem;
+    border-bottom: 1.5px solid rgba(0,150,199,0.1);
+  }
+  .map-body { padding: 0.9rem; }
+  .map-body h4 { font-size: 0.9rem; font-weight: 700; margin-bottom: 0.25rem; }
+  .map-body p { font-size: 0.76rem; color: var(--text-muted); line-height: 1.5; }
+  .map-link { display: inline-flex; align-items: center; gap: 0.25rem; font-size: 0.75rem; color: var(--ocean); text-decoration: none; margin-top: 0.5rem; }
+
+  /* ── WISHES ── */
+  .wish-input-row { display: flex; gap: 0.5rem; margin-bottom: 1.5rem; }
+  .wish-input-row input { flex: 1; }
+  .wish-pool { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 0.75rem; }
+  .wish-bubble {
+    background: var(--white);
+    border: 1.5px solid rgba(0,150,199,0.15);
+    border-radius: 16px;
+    padding: 0.9rem 1rem; position: relative;
+    transition: transform 0.2s, box-shadow 0.2s; cursor: default;
+    box-shadow: 0 2px 10px rgba(0,100,160,0.07);
+  }
+  .wish-bubble:hover { transform: translateY(-3px) rotate(-0.5deg); box-shadow: 0 8px 24px rgba(0,100,160,0.15); }
+  .wish-img { width:100%; border-radius:10px; margin-bottom:0.5rem; max-height:200px; object-fit:cover; cursor:pointer; }
+  .wish-link-card {
+    display:flex; gap:0.6rem; align-items:center;
+    background:var(--sand); border:1px solid var(--border); border-radius:8px;
+    padding:0.5rem; margin-bottom:0.4rem; text-decoration:none; color:inherit;
+    transition:background 0.15s;
+  }
+  .wish-link-card:hover { background:var(--ocean-light); }
+  .wish-link-thumb { width:52px; height:52px; object-fit:cover; border-radius:6px; flex-shrink:0; background:var(--border); }
+  .wish-link-info { flex:1; min-width:0; }
+  .wish-link-title { font-size:0.78rem; font-weight:700; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .wish-link-url { font-size:0.68rem; color:var(--text-muted); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .wish-bubble:hover { transform: translateY(-2px); }
+  .wish-bubble p { font-size: 0.88rem; line-height: 1.5; }
+  .wish-meta { margin-top: 0.4rem; display: flex; justify-content: space-between; align-items: center; }
+  .wish-author { font-size: 0.7rem; color: var(--text-muted); }
+  .wish-del { background: none; border: none; color: #ccc; cursor: pointer; font-size: 0.8rem; padding: 0; }
+  .wish-del:hover { color: var(--coral); }
+  .wish-coin { font-size: 1.3rem; position: absolute; top: -8px; right: -6px; }
+
+  /* ── ALBUM ── */
+  .album-toolbar { display:flex; align-items:center; gap:0.75rem; margin-bottom:1rem; flex-wrap:wrap; }
+  .btn-danger { background:#DC2626; color:#fff; }
+  .btn-danger:hover { background:#B91C1C; }
+  .btn-outline-danger { background:transparent; color:#DC2626; border:2px solid #DC2626; }
+  .btn-outline-danger:hover { background:#FEE2E2; }
+  .delete-mode-hint { font-size:0.8rem; color:#DC2626; font-weight:700; animation: pulse 1.5s infinite; }
+  @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.5} }
+  .album-tabs { display: flex; gap: 0.5rem; margin-bottom: 1.5rem; border-bottom: 2px solid var(--border); padding-bottom: 0; }
+  .album-tab {
+    padding: 0.6rem 1.25rem; border-radius: 8px 8px 0 0; font-size: 0.9rem;
+    font-weight: 700; cursor: pointer; border: none; background: none;
+    color: var(--text-muted); border-bottom: 3px solid transparent; margin-bottom: -2px;
+    font-family: inherit; transition: color 0.15s, border-color 0.15s;
+  }
+  .album-tab.active { color: var(--coral); border-bottom-color: var(--coral); }
+  .album-year { display: none; }
+  .album-year.active { display: block; }
+  .photo-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 0.75rem; }
+  .photo-cell {
+    aspect-ratio: 1; border-radius: 14px; overflow: hidden;
+    background: var(--sand-dark); border: 2px solid rgba(0,150,199,0.12);
+    display: flex; align-items: center; justify-content: center; position: relative;
+    cursor: pointer; transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .photo-del-btn { display:none; }
+    .photo-cell:hover { transform: scale(1.04); box-shadow: 0 8px 24px rgba(0,0,0,0.2); z-index: 1; }
+  .photo-cell img { width: 100%; height: 100%; object-fit: cover; }
+  .photo-cell .placeholder { font-size: 2rem; color: var(--border); }
+  .photo-cell .caption-overlay {
+    position: absolute; bottom: 0; left: 0; right: 0;
+    background: rgba(0,0,0,0.5); color: #fff; font-size: 0.68rem;
+    padding: 0.3rem 0.5rem; opacity: 0; transition: opacity 0.2s;
+  }
+  .photo-cell:hover .caption-overlay { opacity: 1; }
+  .upload-zone {
+    border: 2.5px dashed rgba(0,150,199,0.35); border-radius: 16px;
+    padding: 2.5rem 1rem; text-align: center; color: var(--text-muted);
+    font-size: 0.88rem; cursor: pointer;
+    transition: border-color 0.2s, background 0.2s, transform 0.2s;
+    margin-bottom: 1.25rem; background: rgba(0,150,199,0.03);
+    font-weight: 600;
+  }
+  .upload-zone:hover {
+    border-color: var(--coral); background: rgba(255,107,53,0.05);
+    color: var(--coral); transform: scale(1.01);
+  }
+  .upload-zone input[type=file] { display: none; }
+  .future-banner {
+    background: linear-gradient(135deg, #FFF8E1 0%, #FFF0EA 100%);
+    border: 2px solid rgba(255,179,0,0.4); border-radius: 18px;
+    padding: 2rem 1.5rem; text-align: center; color: #7a5c0a;
+    box-shadow: 0 4px 20px rgba(255,179,0,0.12);
+  }
+  .future-banner .big { font-size: 2.5rem; margin-bottom: 0.5rem; }
+  .future-banner p { font-size: 0.85rem; line-height: 1.6; }
+
+  /* ── LIGHTBOX ── */
+  .lightbox { display: none; position: fixed; inset: 0; z-index: 300; background: rgba(0,0,0,0.88); align-items: center; justify-content: center; }
+  .lightbox.open { display: flex; }
+  .lightbox img { max-width: 90vw; max-height: 85vh; border-radius: 8px; }
+  .lightbox-close { position: fixed; top: 1rem; right: 1.25rem; color: #fff; font-size: 1.8rem; cursor: pointer; background: none; border: none; }
+
+  /* ── MEMBERS ── */
+  .members-row { display: flex; gap: 0.75rem; flex-wrap: wrap; margin-bottom: 1.5rem; }
+  .member-chip {
+    display: flex; align-items: center; gap: 0.5rem;
+    background: var(--white);
+    border: 2px solid rgba(0,150,199,0.2); border-radius: 30px;
+    padding: 0.35rem 1rem 0.35rem 0.4rem;
+    box-shadow: 0 2px 8px rgba(0,100,160,0.08);
+    transition: transform 0.15s;
+  }
+  .member-chip:hover { transform: translateY(-2px); }
+  .member-chip .avatar { width: 38px; height: 38px; font-size: 0.78rem; border:2px solid #fff; box-shadow:0 0 0 2px rgba(30,136,229,.35); }
+  .member-chip span { font-size: 0.9rem !important; font-weight: 800 !important; color: var(--navy,#0B3D6E); }
+  .member-chip span { font-size: 0.82rem; font-weight: 600; }
+
+  /* ── TRIP MAP ── */
+  .tripmap-day-btn { transition: all 0.2s; }
+  .tripmap-day-btn.active { opacity: 1 !important; font-weight: 800; transform: scale(1.05); }
+  .tripmap-day-btn:not(.active) { opacity: 0.65; }
+  .route-card {
+    background: var(--white); border-radius: 12px; border: 1.5px solid var(--border);
+    padding: 0.85rem 1rem; margin-bottom: 0.75rem;
+    border-left: 4px solid var(--ocean);
+  }
+  .route-card h4 { font-size: 0.9rem; font-weight: 800; margin-bottom: 0.4rem; }
+  .route-stops { display: flex; flex-wrap: wrap; gap: 0.35rem; align-items: center; }
+  .route-stop-chip {
+    font-size: 0.75rem; font-weight: 700; padding: 0.2rem 0.6rem;
+    border-radius: 20px; color: #fff;
+  }
+  .route-arrow { color: var(--text-muted); font-size: 0.85rem; }
+
+  /* ── BOTTOM TAB BAR ── */
+  .tab-btn {
+    flex: 1; display: flex; flex-direction: column; align-items: center;
+    justify-content: center; gap: 0.2rem; background: none; border: none;
+    color: rgba(255,255,255,0.6); cursor: pointer; font-family: inherit;
+    padding: 0.4rem 0; transition: color 0.15s;
+  }
+  .tab-btn.active { color: #fff; }
+  .tab-btn.active .tab-icon { transform: scale(1.15); }
+  .tab-icon { font-size: 1.35rem; line-height: 1; display: block; transition: transform 0.15s; }
+  .tab-label { font-size: 0.62rem; font-weight: 700; letter-spacing: 0.02em; }
+  .more-menu-btn {
+    display: block; width: 100%; text-align: left; background: none; border: none;
+    color: #fff; font-size: 0.95rem; font-weight: 700; padding: 0.75rem 1.5rem;
+    font-family: inherit; cursor: pointer; border-bottom: 1px solid rgba(255,255,255,0.1);
+    transition: background 0.15s;
+  }
+  .more-menu-btn:hover { background: rgba(255,255,255,0.1); }
+  .more-menu-btn:last-child { border-bottom: none; }
+
+  /* ── LOGS ── */
+  .log-item {
+    display:flex; align-items:flex-start; gap:0.65rem;
+    padding:0.65rem 1rem; border-bottom:1px solid var(--sand-dark);
+    font-size:0.82rem; transition:background 0.15s;
+  }
+  .log-item:last-child { border-bottom:none; }
+  .log-item:hover { background:var(--sand); }
+  .log-avatar {
+    width:28px; height:28px; border-radius:50%;
+    display:flex; align-items:center; justify-content:center;
+    font-size:0.7rem; font-weight:700; color:#fff; flex-shrink:0; margin-top:1px;
+  }
+  .log-body { flex:1; }
+  .log-name { font-weight:700; color:var(--ocean-dark); }
+  .log-action { color:var(--text-muted); margin-left:0.25rem; }
+  .log-time { font-size:0.72rem; color:var(--text-muted); margin-top:0.15rem; }
+  .log-detail { font-size:0.75rem; color:var(--text-muted); margin-top:0.15rem; font-style:italic; }
+  .log-badge { font-size:0.68rem; font-weight:700; padding:0.1rem 0.45rem; border-radius:10px; margin-left:0.3rem; }
+  .log-badge-in { background:var(--teal-light); color:#065f4a; }
+  .log-badge-out { background:var(--sand-dark); color:var(--text-muted); }
+  .log-badge-edit { background:var(--ocean-light); color:var(--ocean-dark); }
+  .log-badge-photo { background:var(--coral-light); color:#9a2a10; }
+  .log-badge-del { background:#FEE2E2; color:#991B1B; }
+  .log-empty { padding:2rem; text-align:center; color:var(--text-muted); font-size:0.85rem; }
+
+  /* ── CHECKLIST ── */
+  .checklist-wrap { margin-top:2rem; }
+  .checklist-title {
+    font-size:1.15rem; font-weight:900; color:var(--ocean-dark);
+    margin-bottom:1rem; display:flex; align-items:center; gap:0.5rem;
+    border-left:4px solid var(--gold); padding-left:0.75rem;
+  }
+  .checklist-progress-bar-wrap {
+    background:var(--sand-dark); border-radius:99px; height:12px;
+    margin-bottom:1.5rem; overflow:hidden; position:relative;
+  }
+  .checklist-progress-bar {
+    height:100%; border-radius:99px;
+    background:linear-gradient(90deg, var(--teal), #00C9A7);
+    transition:width 0.5s cubic-bezier(.4,0,.2,1);
+    position:relative;
+  }
+  .checklist-progress-bar::after {
+    content:'';
+    position:absolute; right:0; top:0; bottom:0; width:16px;
+    background:linear-gradient(90deg,transparent,rgba(255,255,255,0.4));
+    border-radius:99px;
+  }
+  .checklist-progress-label {
+    text-align:right; font-size:0.78rem; font-weight:800;
+    color:var(--teal); margin-top:-1.2rem; margin-bottom:1rem;
+  }
+  .checklist-items { display:flex; flex-direction:column; gap:0.6rem; }
+  .checklist-item {
+    background:var(--white); border-radius:12px;
+    border:1.5px solid var(--border);
+    padding:0.75rem 1rem; display:flex; align-items:center; gap:0.75rem;
+    transition:border-color 0.2s, box-shadow 0.2s;
+  }
+  .checklist-item.done {
+    border-color:rgba(0,137,123,0.35);
+    background:linear-gradient(90deg, rgba(0,137,123,0.04), #fff);
+  }
+  .checklist-item-icon { font-size:1.3rem; flex-shrink:0; width:28px; text-align:center; }
+  .checklist-item-body { flex:1; }
+  .checklist-item-label { font-size:0.9rem; font-weight:700; color:var(--text); }
+  .checklist-item-label.done-text { text-decoration:line-through; color:var(--text-muted); }
+  .checklist-item-sub { font-size:0.72rem; color:var(--text-muted); margin-top:0.1rem; }
+  .checklist-member-row {
+    display:flex; gap:0.3rem; flex-wrap:wrap; margin-top:0.4rem;
+  }
+  .checklist-member-chip {
+    display:inline-flex; align-items:center; gap:0.2rem;
+    font-size:0.68rem; font-weight:700; padding:0.15rem 0.5rem;
+    border-radius:20px; cursor:pointer; transition:all 0.15s;
+    border:1.5px solid transparent;
+  }
+  .checklist-member-chip.unchecked {
+    background:var(--sand-dark); color:var(--text-muted);
+    border-color:var(--border);
+  }
+  .checklist-member-chip.checked {
+    color:#fff;
+    box-shadow:0 2px 6px rgba(0,0,0,0.15);
+  }
+  .checklist-member-chip:hover { transform:scale(1.05); }
+  .checklist-overall {
+    margin-top:1rem; padding:0.85rem 1rem;
+    background:linear-gradient(135deg, var(--teal-light), #fff);
+    border-radius:12px; border:1.5px solid rgba(0,137,123,0.25);
+    display:flex; align-items:center; gap:0.75rem; flex-wrap:wrap;
+  }
+  .checklist-overall-stat { text-align:center; }
+  .checklist-overall-num { font-size:1.5rem; font-weight:900; color:var(--teal); }
+  .checklist-overall-lbl { font-size:0.68rem; color:var(--text-muted); font-weight:600; }
+
+  /* ── TOAST ── */
+  .toast { position: fixed; bottom: 1.5rem; right: 1.5rem; z-index: 500; background: var(--ocean-dark); color: #fff; padding: 0.7rem 1.25rem; border-radius: 10px; font-size: 0.85rem; opacity: 0; pointer-events: none; transition: opacity 0.25s; }
+  .toast.show { opacity: 1; }
+
+  @media (max-width: 600px) {
+    .hero h1 { font-size: 1.8rem; }
+    .cd-num { font-size: 2rem; }
+    nav button { padding: 0.3rem 0.5rem; font-size: 0.75rem; }
+  }
+
+  /* ═════════ 2026 新風格：藍天碧海 ═════════ */
+  :root { --navy:#0B3D6E; --sky:#1E88E5; --sky2:#4FC3F7; --bg:#F7FBFF; }
+  body { background: var(--bg); font-family:'Nunito','Noto Sans TC','Helvetica Neue',sans-serif; }
+  .script { font-family:'Long Cang','Noto Sans TC',cursive; font-weight:400; }
+  /* nav：白色玻璃 */
+  nav#top-nav {
+    background: rgba(255,255,255,0.82); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+    box-shadow: 0 2px 18px rgba(11,61,110,0.08); border-bottom: 1px solid rgba(11,61,110,0.06); height:64px; padding:0 1.5rem;
+  }
+  #top-nav .nav-logo { color: var(--navy); text-shadow:none; font-size:1.15rem; display:flex; align-items:center; gap:.4rem; }
+  #top-nav .nav-logo b { font-weight:900; }
+  #top-nav button { color: #34557a; font-weight:700; font-size:.9rem; border-radius:0; padding:.5rem .8rem; border-bottom:3px solid transparent; }
+  #top-nav button:hover { background:none; color: var(--sky); }
+  #top-nav button.active { background:none; color: var(--navy); border-bottom-color: var(--sky); }
+  #top-nav .nav-auth { border-left:1px solid rgba(11,61,110,0.12); }
+  #top-nav .nav-auth button { color:#34557a !important; }
+  #top-nav .nav-cta { background:#fff !important; color:var(--navy) !important; border:1.5px solid rgba(11,61,110,.12) !important;
+    border-radius:999px !important; padding:.45rem 1.1rem !important; box-shadow:0 4px 14px rgba(11,61,110,.12); margin-left:.5rem; }
+  #top-nav .nav-cta:hover { background:var(--navy) !important; color:#fff !important; }
+
+  /* HERO：照片背景 */
+  #home { background: var(--bg); overflow: visible; }
+  #home::before { display:none; }
+  .hero2 { position:relative; min-height: 560px; color:#fff; text-align:center; overflow:hidden;
+    padding: 4.5rem 1rem 7rem; background: #2a8fd6 url('img/hero.jpg') center 60%/cover no-repeat; }
+  .hero2::before { content:''; position:absolute; inset:0;
+    background: linear-gradient(180deg, rgba(14,90,170,.55) 0%, rgba(30,136,229,.15) 45%, rgba(0,0,0,0) 70%, rgba(11,61,110,.35) 100%); }
+  .hero2 > * { position:relative; z-index:1; }
+  .hero2 .kicker { font-size:.85rem; letter-spacing:.25em; font-weight:800; opacity:.9; }
+  .hero2 h1 { font-family:'Long Cang','Noto Sans TC',cursive; font-weight:400; font-size: 5.2rem; line-height:1.05;
+    margin:.4rem 0 .3rem; text-shadow: 0 4px 24px rgba(0,40,90,.45); letter-spacing:.02em; }
+  .hero2 h1 .plane { font-family:sans-serif; font-size:2.6rem; vertical-align: top; margin-left:.2rem; display:inline-block; transform: rotate(-12deg); }
+  .hero2 .tagline { font-size:1.1rem; letter-spacing:.6em; font-weight:700; text-shadow:0 2px 10px rgba(0,40,90,.4); margin-bottom:2rem; }
+  .cd-glass { display:inline-block; background: rgba(255,255,255,.18); border:1.5px solid rgba(255,255,255,.55);
+    backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-radius: 26px; padding: 1rem 1.25rem 1.1rem;
+    box-shadow: 0 12px 40px rgba(0,40,90,.25); max-width: 640px; width: 100%; }
+  .cd-glass .cd-date { font-size:.85rem; font-weight:700; margin-bottom:.7rem; text-shadow:0 1px 6px rgba(0,40,90,.4); }
+  .cd-glass .countdown-wrap { gap:0; }
+  .cd-glass .cd-box { background:none; border:none; box-shadow:none; border-right:1px solid rgba(255,255,255,.35); border-radius:0; max-width:none; padding:.2rem .5rem; }
+  .cd-glass .cd-box:last-child { border-right:none; }
+  .cd-glass .cd-num { font-size:3rem; }
+  .hero-btn { display:inline-flex; align-items:center; gap:.5rem; margin-top:1.4rem; background: var(--navy); color:#fff; border:none;
+    font-family:inherit; font-weight:800; font-size:1rem; padding:.85rem 2rem; border-radius:999px; cursor:pointer;
+    box-shadow:0 10px 28px rgba(11,61,110,.45); transition: transform .15s; }
+  .hero-btn:hover { transform: translateY(-2px); }
+  .hero-wave { position:absolute; left:0; right:0; bottom:-1px; z-index:2; line-height:0; }
+  .hero-wave svg { width:100%; height:90px; display:block; }
+
+  /* 旅程必備 圓形圖示 */
+  .sec-script { text-align:center; font-family:'Long Cang',cursive; font-size:2.2rem; color: var(--navy); margin: .5rem 0 1.2rem; }
+  .sec-script::after { content:'✈'; font-family:sans-serif; font-size:1.1rem; color:var(--sky); margin-left:.4rem; }
+  .quick-row { display:flex; justify-content:center; gap: 0; flex-wrap:wrap; margin-bottom: 2.2rem; }
+  .quick-item { flex:1; min-width: 90px; max-width: 140px; text-align:center; cursor:pointer; padding:.3rem .5rem;
+    border-right:1px solid rgba(11,61,110,.08); background:none; border-top:none; border-left:none; border-bottom:none; font-family:inherit; }
+  .quick-item:last-child { border-right:none; }
+  .quick-icon { width:64px; height:64px; border-radius:50%; margin:0 auto .45rem; display:flex; align-items:center; justify-content:center;
+    font-size:1.8rem; background: radial-gradient(circle at 30% 25%, #fff 0%, #E3F2FD 100%);
+    box-shadow: 0 8px 20px rgba(30,136,229,.18), inset 0 -3px 0 rgba(30,136,229,.08); transition: transform .15s; }
+  .quick-item:hover .quick-icon { transform: translateY(-4px); }
+  .quick-item span { font-size:.85rem; font-weight:800; color:#34557a; }
+
+  /* 精選行程 照片卡 */
+  .feat-head { display:flex; align-items:baseline; gap:.8rem; margin-bottom:1rem; }
+  .feat-head h2 { font-size:1.6rem; font-weight:900; color:var(--navy); letter-spacing:.05em; }
+  .feat-head p { color:var(--text-muted); font-size:.85rem; font-weight:600; }
+  .feat-head a { margin-left:auto; color:var(--navy); font-weight:800; font-size:.88rem; cursor:pointer; text-decoration:none; }
+  .feat-grid { display:grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; margin-bottom: 2.5rem; }
+  .feat-card { position:relative; height: 210px; border-radius: 18px; overflow:hidden; cursor:pointer;
+    box-shadow: 0 10px 26px rgba(11,61,110,.18); background:#9cc; }
+  .feat-card img { width:100%; height:100%; object-fit:cover; transition: transform .4s; }
+  .feat-card:hover img { transform: scale(1.06); }
+  .feat-card::after { content:''; position:absolute; inset:0; background: linear-gradient(180deg, rgba(0,0,0,0) 40%, rgba(0,25,60,.75) 100%); }
+  .feat-card .fc-txt { position:absolute; left:1rem; right:3rem; bottom:.9rem; z-index:1; color:#fff; }
+  .feat-card .fc-day { display:inline-block; background: rgba(255,255,255,.25); border:1px solid rgba(255,255,255,.5); border-radius:999px;
+    font-size:.7rem; font-weight:800; padding:.1rem .55rem; margin-bottom:.3rem; backdrop-filter: blur(4px); }
+  .feat-card h3 { font-size:1.15rem; font-weight:900; }
+  .feat-card p { font-size:.75rem; opacity:.9; font-weight:600; }
+  .feat-card .fc-go { position:absolute; right:.8rem; bottom:.9rem; z-index:1; width:30px; height:30px; border-radius:50%;
+    background:rgba(255,255,255,.9); color:var(--navy); display:flex; align-items:center; justify-content:center; font-weight:900; }
+  @media (max-width: 760px) {
+    .feat-grid { grid-template-columns: repeat(2, 1fr); }
+    .feat-card { height: 170px; }
+    .hero2 { min-height: 520px; padding: 3rem 1rem 6rem; }
+    .hero2 h1 { font-size: 3.4rem; }
+    .hero2 .tagline { font-size:.9rem; letter-spacing:.35em; }
+    .cd-glass .cd-num { font-size: 2.2rem; }
+    .quick-icon { width:54px; height:54px; font-size:1.5rem; }
+  }
+
+  /* 卡片、標題統一 */
+  .page-inner { max-width: 1040px; }
+  .section-title { border-left:none; padding-left:0; font-size:1.9rem; color:var(--navy); flex-wrap:wrap; }
+  .section-title::after { content:'一起走過的每一個美好時光 ✈'; display:block; width:100%; font-family:'Long Cang',cursive;
+    font-weight:400; font-size:1.2rem; color:var(--sky); margin-top:.2rem; }
+  #itinerary, #map, #album, #weather, #tripmap { background: linear-gradient(180deg, #E8F4FF 0%, var(--bg) 260px); }
+  .checklist-wrap, .card, .weather-city-card, .map-card { border-radius: 20px !important; box-shadow: 0 8px 28px rgba(11,61,110,.08) !important; border-color: rgba(11,61,110,.06) !important; }
+  .checklist-title { color: var(--navy) !important; }
+
+  /* 行程：時間軸 */
+  .day-block { display:grid; grid-template-columns: 64px 1fr; gap: 1rem; margin-bottom: 1.4rem; position:relative; }
+  .day-block::before { content:''; position:absolute; left:31px; top:64px; bottom:-1.4rem; border-left:2px dashed rgba(30,136,229,.35); }
+  .day-block:last-child::before { display:none; }
+  .day-badge { width:64px; height:64px; border-radius:50%; background:#fff; border:2px solid rgba(30,136,229,.25);
+    box-shadow:0 6px 16px rgba(11,61,110,.12); display:flex; flex-direction:column; align-items:center; justify-content:center; color:var(--navy); }
+  .day-badge b { font-size:1.2rem; font-weight:900; line-height:1; }
+  .day-badge small { font-size:.62rem; font-weight:800; color:#5a7697; margin-top:.15rem; }
+  .day-card { background:#fff; border-radius:20px; box-shadow:0 8px 28px rgba(11,61,110,.08); overflow:hidden; }
+  .day-header { border-radius:0; box-shadow:none; padding:.9rem 1.2rem; }
+  .day-body { border:none; border-radius:0; }
+  .itinerary-row { border-bottom:1px solid #EEF4FA; }
+  .it-time { color: var(--sky); }
+  @media (max-width: 560px) {
+    .day-block { grid-template-columns: 1fr; }
+    .day-block::before, .day-badge { display:none; }
+  }
+
+  /* 手機底部 tab：白色玻璃 */
+  #bottom-tab { background: rgba(255,255,255,.92) !important; backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+    border-top:1px solid rgba(11,61,110,.08) !important; box-shadow:0 -4px 18px rgba(11,61,110,.08) !important; }
+  .tab-btn { color:#8aa1bb; }
+  .tab-btn.active { color: var(--navy); }
+  #more-menu { background:#fff !important; box-shadow:0 -6px 20px rgba(11,61,110,.12); border-top:1px solid rgba(11,61,110,.08) !important; }
+  .more-menu-btn { color: var(--navy); border-bottom:1px solid #EEF4FA; }
+  .more-menu-btn:hover { background:#F0F7FF; }
+  #wishes, #logs { display:none !important; }
+  #bottom-tab .tab-btn, #bottom-tab .tab-btn.active { background:none !important; border-radius:0; }
+  #bottom-tab .tab-btn.active { color: var(--navy) !important; }
+  #bottom-tab .tab-btn.active .tab-label { color: var(--navy); }
+  @media (max-width: 760px) {
+    .hero2 h1 { font-size: 2.6rem; white-space: nowrap; }
+    .hero2 h1 .plane { font-size:1.5rem; }
+    .feat-card h3 { font-size: .95rem; }
+    .feat-card p { font-size: .68rem; }
+    .feat-card .fc-txt { left:.75rem; right:2.6rem; }
+    .feat-card .fc-go { width:26px; height:26px; right:.6rem; }
+    .cd-glass .cd-date { font-size:.75rem; }
+  }
+
+  /* ═════════ v3 Editorial 風格（Okinawa, again.）═════════ */
+  :root { --ink:#163d43; --paper:#f7f4ed; --accent:#b65e43; --line:#d8d9ce; --navy:#163d43; --sky:#b65e43; --bg:#f7f4ed; --teal:#163d43; --ocean:#163d43; }
+  body { background: var(--paper) !important; color: var(--ink); font-family: system-ui,'Noto Sans TC',sans-serif; line-height:1.7; }
+  .serif { font-family: Georgia,'Noto Serif TC',serif; }
+  .eyebrow { font-size:11px; letter-spacing:.22em; font-weight:700; text-transform:uppercase; color: var(--accent); }
+  /* nav */
+  nav#top-nav { background:#f7f4edf2 !important; box-shadow:none; border-bottom:1px solid var(--line); height:60px; }
+  #top-nav .nav-logo { color: var(--ink); letter-spacing:.14em; font-size:.85rem; }
+  #top-nav .nav-logo b { font-weight:800; }
+  #top-nav button { color: var(--ink); font-weight:500; font-size:.82rem; letter-spacing:.04em; }
+  #top-nav button:hover { color: var(--accent); }
+  #top-nav button.active { color: var(--ink); font-weight:800; border-bottom-color: var(--accent); }
+  #top-nav .nav-cta { background: var(--ink) !important; color: var(--paper) !important; border:none !important; border-radius:2px !important; box-shadow:none; font-weight:700 !important; }
+  #top-nav .nav-cta:hover { background: var(--accent) !important; }
+  /* hero */
+  .hero2 { text-align:left; min-height: min(680px,82vh); display:flex; flex-direction:column; justify-content:flex-end; padding: 6rem 7% 6.5rem;
+    background: #236477 url('img/hero.jpg') center 60%/cover no-repeat; }
+  .hero2::before { background: linear-gradient(90deg,#092d38c4 0%,#092d3860 45%,#092d3800 75%); }
+  .hero2 .kicker { font-size:11px; letter-spacing:.22em; opacity:1; }
+  .hero2 h1 { font-family: Georgia,serif !important; font-weight:400; font-size: clamp(64px,10vw,148px); line-height:.9; letter-spacing:-.06em; margin: 1.2rem 0 1.2rem; text-shadow:none; white-space:normal !important; }
+  .hero2 .tagline { font-size: clamp(20px,3vw,30px); letter-spacing:.05em; font-weight:500; margin-bottom: .6rem; text-shadow:none; }
+  .hero2 .hero-date { font-size:.92rem; opacity:.92; margin-bottom:1.6rem; }
+  .hero-btn { background: var(--paper); color: var(--ink); border-radius:0; box-shadow:none; padding:.8rem 1.6rem; font-size:.9rem; margin-top:0; }
+  .hero-btn:hover { background: var(--accent); color:#fff; }
+  .hero-wave { display:none; }
+  /* countdown strip */
+  .cd-strip { display:grid; grid-template-columns: 1fr 1.2fr; align-items:center; gap:1.5rem; padding: 2rem 0; border-bottom:1px solid var(--line); margin-bottom: 2rem; }
+  .cd-strip h3 { font-size:1.35rem; font-weight:800; margin:.2rem 0; }
+  .cd-strip .muted { color:#627471; font-size:.85rem; }
+  .cd-strip .countdown-wrap { display:flex; justify-content:space-between; gap:.5rem; margin:0; }
+  .cd-strip .cd-box { background:none !important; border:none !important; box-shadow:none !important; padding:0; max-width:none; text-align:left; }
+  .cd-strip .cd-num { font-family: Georgia,serif; font-weight:400; font-size: clamp(30px,4.5vw,56px); color: var(--ink); line-height:1.1; }
+  .cd-strip .cd-label { font-size:10px; letter-spacing:.14em; color:#627471; text-transform:uppercase; }
+  /* section titles */
+  .section-title { font-family: Georgia,'Noto Serif TC',serif; font-weight:400 !important; font-size: clamp(30px,4.5vw,50px) !important; color: var(--ink) !important; line-height:1.15; letter-spacing:-.01em; }
+  .section-title::after { content: attr(data-eyebrow); order:-1; font-family: system-ui,sans-serif; font-size:11px; letter-spacing:.22em; font-weight:700; color: var(--accent); text-transform:uppercase; margin:0 0 .4rem; }
+  .section-title:not([data-eyebrow])::after { content:''; display:none; }
+  #itinerary, #map, #album, #weather, #tripmap, #home { background: var(--paper) !important; }
+  .sec-script { font-family: Georgia,'Noto Serif TC',serif; font-size:1.9rem; color: var(--ink); text-align:left; }
+  .sec-script::after { content:''; }
+  /* cards → flat editorial panels */
+  .checklist-wrap, .card, .weather-city-card, .map-card, .day-card, .album-wrap, .member-chip {
+    border-radius: 0 !important; box-shadow:none !important; border:1px solid var(--line) !important; background:#fffdf8 !important; }
+  .checklist-title { font-family: Georgia,'Noto Serif TC',serif; font-weight:400 !important; font-size:1.6rem !important; color: var(--ink) !important; border-left:none !important; padding-left:0 !important; }
+  .checklist-item { border-radius:0 !important; border:none !important; border-bottom:1px solid var(--line) !important; background:transparent !important; box-shadow:none !important; }
+  #stay-car > div > div { border-radius:0 !important; border-color: var(--line) !important; background:#fffdf8 !important; }
+  /* quick icons */
+  .quick-row { justify-content:flex-start; border-top:1px solid var(--line); border-bottom:1px solid var(--line); padding: .8rem 0; }
+  .quick-item { border-right:1px solid var(--line); }
+  .quick-icon { background: transparent; box-shadow:none; width:46px; height:46px; font-size:1.5rem; }
+  .quick-item span { color: var(--ink); font-weight:600; font-size:.8rem; letter-spacing:.06em; }
+  /* featured */
+  .feat-head h2 { font-family: Georgia,'Noto Serif TC',serif; font-weight:400; font-size: clamp(28px,4vw,44px); color: var(--ink); }
+  .feat-head a { color: var(--accent); }
+  .feat-card { border-radius: 0; box-shadow:none; height: 280px; }
+  .feat-card::after { background: linear-gradient(180deg,rgba(0,0,0,0) 45%,rgba(9,45,56,.78) 100%); }
+  .feat-card .fc-day { background:none; border:none; border-radius:0; padding:0; letter-spacing:.18em; font-size:10px; color:#ffd9c9; backdrop-filter:none; }
+  .feat-card h3 { font-family: Georgia,'Noto Serif TC',serif; font-weight:400; font-size:1.35rem; }
+  .feat-card .fc-go { border-radius:0; background: var(--paper); }
+  /* itinerary tabs + timeline */
+  .day-tabs { display:flex; gap:0; border-bottom:1px solid var(--line); overflow-x:auto; margin-bottom: 1.5rem; }
+  .day-tabs button { border:0; background:transparent; padding: .8rem 1.2rem; font: inherit; font-size:.85rem; color: var(--ink); white-space:nowrap; cursor:pointer; letter-spacing:.04em; }
+  .day-tabs button.active { background: var(--ink); color:#fff; font-weight:700; }
+  .day-block { display:block !important; margin:0; }
+  .day-block::before, .day-badge { display:none !important; }
+  .day-block.hidden { display:none !important; }
+  .day-banner { width:100%; height: 260px; object-fit:cover; display:block; }
+  .day-card { border:none !important; background:transparent !important; }
+  .day-header { background: transparent !important; color: var(--ink) !important; padding: 1.2rem 0 .4rem !important; border-bottom:1px solid var(--line); }
+  .day-header h3 { font-family: Georgia,'Noto Serif TC',serif; font-weight:400; font-size: 1.9rem; color: var(--ink); }
+  .day-header .day-sub { color: var(--accent); font-weight:700; letter-spacing:.06em; opacity:1; }
+  .day-body { background:transparent !important; padding:0 !important; }
+  .itinerary-row { display:grid !important; grid-template-columns: 90px 1fr; gap: 1.2rem; padding: 1.25rem 0 !important; border-bottom:1px solid var(--line) !important; background:transparent !important; }
+  .it-time { font-family: Georgia,serif; font-size: 1.6rem !important; color: var(--accent) !important; font-weight:400 !important; min-width:0 !important; }
+  .it-content h4 { font-size: 1.12rem !important; font-weight:800; color: var(--ink); }
+  .it-content p { color:#536763 !important; font-size:.9rem !important; line-height:1.7; }
+  @media (max-width: 650px) {
+    .itinerary-row { grid-template-columns: 62px 1fr; gap:.7rem; }
+    .it-time { font-size: 1.25rem !important; }
+    .cd-strip { grid-template-columns: 1fr; }
+    .hero2 { min-height: 520px; padding: 4rem 6% 4rem; }
+    .hero2 h1 { font-size: 64px; }
+    .day-banner { height: 180px; }
+    .feat-card { height: 190px; }
+  }
+  /* buttons */
+  .btn { border-radius: 2px !important; }
+  .btn-primary { background: var(--ink) !important; }
+  /* bottom tab */
+  #bottom-tab { background:#f7f4edf5 !important; border-top:1px solid var(--line) !important; box-shadow:none !important; }
+  #bottom-tab .tab-btn { color:#8a9a97 !important; }
+  #bottom-tab .tab-btn.active { color: var(--ink) !important; }
+  .sec-lock { color: var(--accent); font-weight:700; }
+  @media (max-width:650px){ .feat-head p{display:none} .feat-head h2{font-size:28px} }
+</style>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+</head>
+<body>
+
+<!-- ── NAV ── -->
+<nav id="top-nav">
+  <div class="nav-logo">🏝 <b>609 沖繩之旅</b></div>
+  <button onclick="showSection('home')" class="active" data-nav="home">首頁</button>
+  <button onclick="showSection('itinerary')" data-nav="itinerary">行程規劃</button>
+  <button onclick="showSection('tripmap')" data-nav="tripmap">路線地圖</button>
+  <button onclick="showSection('map')" data-nav="map">景點導航</button>
+  <button onclick="showSection('weather')" data-nav="weather">天氣</button>
+  <button onclick="showSection('album')" data-nav="album">相簿分享</button>
+  <div id="cloud-nav-wrap" style="display:none;margin-right:0.25rem">
+    <button id="cloud-nav-btn" onclick="activateCloud()"
+      style="background:var(--coral);color:#fff;border:none;border-radius:6px;padding:0.3rem 0.75rem;font-size:0.78rem;font-weight:700;cursor:pointer;font-family:inherit">
+      ☁️ 啟用雲端
+    </button>
+  </div>
+  <button class="nav-cta" onclick="showSection('itinerary')">✈ 開始旅程 →</button>
+  <div class="nav-auth" id="nav-auth">
+    <button onclick="openAuth()" style="color:rgba(255,255,255,0.6); font-size:0.78rem;">登入</button>
+  </div>
+</nav>
+<!-- Bottom Tab Bar (mobile only) -->
+<nav id="bottom-tab" style="display:none;position:fixed;bottom:0;left:0;right:0;z-index:100;
+  background:#00547A;border-top:1px solid rgba(255,255,255,0.15);
+  height:64px;align-items:stretch;justify-content:space-around;
+  padding-bottom:env(safe-area-inset-bottom,0px);box-shadow:0 -2px 12px rgba(0,0,0,0.2)">
+  <button onclick="showSection('home')" data-tabnav="home" class="tab-btn active">
+    <span class="tab-icon">🏠</span><span class="tab-label">首頁</span>
+  </button>
+  <button onclick="showSection('itinerary')" data-tabnav="itinerary" class="tab-btn">
+    <span class="tab-icon">🗓</span><span class="tab-label">行程</span>
+  </button>
+  <button onclick="showSection('tripmap')" data-tabnav="tripmap" class="tab-btn">
+    <span class="tab-icon">🗺</span><span class="tab-label">地圖</span>
+  </button>
+  <button onclick="showSection('weather')" data-tabnav="weather" class="tab-btn">
+    <span class="tab-icon">🌤</span><span class="tab-label">天氣</span>
+  </button>
+  <button onclick="openMoreMenu()" id="more-tab-btn" class="tab-btn">
+    <span class="tab-icon">☰</span><span class="tab-label">更多</span>
+  </button>
+</nav>
+
+<!-- More Menu (mobile) -->
+<div id="more-menu" style="display:none;position:fixed;bottom:64px;left:0;right:0;z-index:99;
+  background:#00547A;border-top:1px solid rgba(255,255,255,0.2);padding:0.5rem 0">
+  <button onclick="showSection('map');closeMoreMenu()" class="more-menu-btn">🗺 景點地圖</button>
+  <button onclick="showSection('album');closeMoreMenu()" class="more-menu-btn">📷 相簿</button>
+  <button onclick="openAuth();closeMoreMenu()" class="more-menu-btn" id="more-login-btn">🔐 登入</button>
+  <button onclick="activateCloud();closeMoreMenu()" class="more-menu-btn" id="more-cloud-btn" style="display:none">☁️ 啟用雲端</button>
+</div>
+
+<!-- PWA Install Bar -->
+<div id="pwa-install-bar" style="display:none;background:linear-gradient(90deg,#005F8A,#0096C7);color:#fff;padding:0.6rem 1rem;font-size:0.8rem;font-weight:700;text-align:center;align-items:center;justify-content:center;gap:0.75rem">
+  <span>📱 加入主畫面，像 App 一樣使用！</span>
+  <button onclick="installPWA()" style="background:#FF6B35;color:#fff;border:none;border-radius:6px;padding:0.3rem 0.8rem;font-size:0.78rem;font-weight:700;cursor:pointer">安裝</button>
+  <button onclick="document.getElementById('pwa-install-bar').style.display='none'" style="background:rgba(255,255,255,0.2);color:#fff;border:none;border-radius:6px;padding:0.3rem 0.6rem;font-size:0.75rem;cursor:pointer">✕</button>
+</div>
+<div id="pwa-install-btn" style="display:none"></div>
+
+<!-- ══════════════ LOGS ══════════════ -->
+<section id="logs">
+  <div class="page-inner">
+    <div class="section-title">📋 活動歷程</div>
+    <div style="display:flex;align-items:center;gap:1rem;margin-bottom:1.5rem;flex-wrap:wrap">
+      <p class="text-muted" style="margin:0">記錄所有成員的登入與編輯紀錄</p>
+      <button class="btn btn-sm btn-secondary" onclick="renderLogs();showToast('已重新整理 ✅')">🔄 重新整理</button>
+      <span id="log-sync-hint" class="text-sm" style="color:var(--teal)"></span>
+    </div>
+
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:1.25rem;margin-bottom:2rem">
+      <!-- 登入紀錄 -->
+      <div class="card" style="padding:0;overflow:hidden">
+        <div style="background:var(--ocean);color:#fff;padding:0.85rem 1.1rem;font-weight:800;font-size:0.95rem;display:flex;justify-content:space-between;align-items:center">
+          <span>🔐 登入紀錄</span>
+          <span id="login-log-count" style="font-size:0.75rem;opacity:0.8"></span>
+        </div>
+        <div id="login-log-list" style="max-height:400px;overflow-y:auto;padding:0"></div>
+      </div>
+      <!-- 編輯歷程 -->
+      <div class="card" style="padding:0;overflow:hidden">
+        <div style="background:var(--teal);color:#fff;padding:0.85rem 1.1rem;font-weight:800;font-size:0.95rem;display:flex;justify-content:space-between;align-items:center">
+          <span>✏️ 編輯歷程</span>
+          <span id="edit-log-count" style="font-size:0.75rem;opacity:0.8"></span>
+        </div>
+        <div id="edit-log-list" style="max-height:400px;overflow-y:auto;padding:0"></div>
+      </div>
+    </div>
+
+    <!-- 照片上傳紀錄 -->
+    <div class="card" style="padding:0;overflow:hidden">
+      <div style="background:var(--coral);color:#fff;padding:0.85rem 1.1rem;font-weight:800;font-size:0.95rem;display:flex;justify-content:space-between;align-items:center">
+        <span>📷 照片上傳 / 刪除紀錄</span>
+        <span id="photo-log-count" style="font-size:0.75rem;opacity:0.8"></span>
+      </div>
+      <div id="photo-log-list" style="max-height:300px;overflow-y:auto;padding:0"></div>
+    </div>
+
+    <div style="text-align:center;margin-top:1.5rem">
+      <p class="text-muted text-sm">歷程資料儲存於本機，清除瀏覽器快取後將重置</p>
+    </div>
+  </div>
+</section>
+
+<!-- ── AUTH OVERLAY ── -->
+<div class="auth-overlay" id="auth-overlay">
+  <div class="auth-box">
+    <h2 id="auth-title">成員登入</h2>
+    <div class="form-group">
+      <label>帳號</label>
+      <input type="text" id="auth-user" placeholder="輸入帳號" />
+    </div>
+    <div class="form-group">
+      <label>密碼</label>
+      <input type="password" id="auth-pass" placeholder="輸入密碼" />
+    </div>
+    <p id="auth-err" style="color:var(--coral);font-size:0.8rem;min-height:1.2em;margin-bottom:0.75rem;"></p>
+    <div class="flex gap-1">
+      <button class="btn btn-primary" onclick="doLogin()" style="flex:1">登入</button>
+      <button class="btn btn-secondary" onclick="closeAuth()">取消</button>
+    </div>
+    <hr class="divider">
+    <p class="text-muted" style="font-size:0.75rem; line-height:1.6">
+      景棠：dylan　／　小良：ram921930<br>
+      趴趴：gordenhu　／　皮條：cky2496　／　壹鴻：eahonlin
+    </p>
+
+  </div>
+</div>
+
+<!-- ── LIGHTBOX ── -->
+<div class="lightbox" id="lightbox" onclick="closeLightbox()">
+  <button class="lightbox-close" onclick="closeLightbox()">✕</button>
+  <img id="lightbox-img" src="" alt="" />
+</div>
+
+<!-- ── TOAST ── -->
+<div class="toast" id="toast"></div>
+
+<!-- ══════════════ HOME ══════════════ -->
+<section id="home" class="active">
+  <div class="hero2">
+    <div class="kicker">609 TRAVEL CLUB / THE SECOND JOURNEY</div>
+    <h1>Okinawa,<br>again.</h1>
+    <div class="tagline">再次出發，與海相遇。</div>
+    <div class="hero-date">2027.03.18 — 03.22　／　五人・五日・自駕旅行</div>
+    <div><button class="hero-btn" onclick="showSection('itinerary')">探索我們的旅程　→</button></div>
+  </div>
+<div class="page-inner">
+    <div class="cd-strip">
+      <div><div class="eyebrow">Countdown to Okinawa</div><h3>距離起飛還有</h3><div class="muted">3/18 08:00 台灣時間 · CI120 桃園出發</div></div>
+      <div class="countdown-wrap">
+        <div class="cd-box"><div class="cd-num" id="cd-days">--</div><div class="cd-label">Days</div></div>
+        <div class="cd-box"><div class="cd-num" id="cd-hours">--</div><div class="cd-label">Hours</div></div>
+        <div class="cd-box"><div class="cd-num" id="cd-mins">--</div><div class="cd-label">Mins</div></div>
+        <div class="cd-box"><div class="cd-num" id="cd-secs">--</div><div class="cd-label">Secs</div></div>
+      </div>
+    </div>
+
+    <div class="members-row" id="members-row"></div>
+    <div class="eyebrow" style="margin-bottom:.6rem">Travel Kit</div>
+    <div class="quick-row">
+      <button class="quick-item" onclick="showSection('itinerary')"><div class="quick-icon">🗓</div><span>行程規劃</span></button>
+      <button class="quick-item" onclick="showSection('map')"><div class="quick-icon">📍</div><span>景點導航</span></button>
+      <button class="quick-item" onclick="showSection('album')"><div class="quick-icon">📷</div><span>旅拍相簿</span></button>
+      <button class="quick-item" onclick="document.getElementById('stay-car').scrollIntoView({behavior:'smooth'})"><div class="quick-icon">🛏</div><span>住宿資訊</span></button>
+      <button class="quick-item" onclick="document.getElementById('stay-car').scrollIntoView({behavior:'smooth'})"><div class="quick-icon">🚙</div><span>租車自駕</span></button>
+      <button class="quick-item" onclick="showSection('weather')"><div class="quick-icon">🌤</div><span>天氣預報</span></button>
+    </div>
+
+    <div class="eyebrow">01 / The Journey</div><div class="feat-head"><h2>五日旅行計畫</h2><p>這次，我們要走更遠…</p><a onclick="showSection('itinerary')">查看全部 →</a></div>
+    <div class="feat-grid">
+      <div class="feat-card" onclick="showSection('itinerary')"><img src="img/kouri.jpg" alt="古宇利大橋" loading="lazy"><div class="fc-txt"><span class="fc-day">Day 1・3/18</span><h3>古宇利島</h3><p>蝦蝦飯・海洋塔・民謠居酒屋</p></div><div class="fc-go">→</div></div>
+      <div class="feat-card" onclick="showSection('itinerary')"><img src="img/hero2.jpg" alt="沖繩海岸" loading="lazy"><div class="fc-txt"><span class="fc-day">Day 2・3/19</span><h3>海中展望塔・萬座毛</h3><p>西海岸南下・燒肉之夜</p></div><div class="fc-go">→</div></div>
+      <div class="feat-card" onclick="showSection('itinerary')"><img src="img/shuri.jpg" alt="首里" loading="lazy"><div class="fc-txt"><span class="fc-day">Day 3・3/20</span><h3>世界遺產・那霸</h3><p>識名園・首里城・波上宮</p></div><div class="fc-go">→</div></div>
+      <div class="feat-card" onclick="showSection('itinerary')"><img src="img/aqua.jpg" alt="水族館" loading="lazy"><div class="fc-txt"><span class="fc-day">Day 4・3/21</span><h3>南部・水族館</h3><p>齋場御嶽・奧武島・DMM</p></div><div class="fc-go">→</div></div>
+    </div>
+
+    <!-- ── 住宿 & 租車 ── -->
+    <div class="checklist-wrap" id="stay-car">
+      <div class="checklist-title">🏠 住宿 & 🚗 租車</div>
+      <div style="display:grid;gap:0.8rem;font-size:0.92rem;line-height:1.6">
+        <div style="background:#fff;border-radius:12px;padding:0.8rem 1rem;border:1px solid #eee">
+          <b>3/18（1 晚）名護 oasis house</b><br>
+          一棟包棟・4 房・3 個免費車位・便利商店步行 1 分鐘<br>
+          <a href="#" data-sec-href="url_oasis" target="_blank" rel="noopener">Airbnb 頁面 ↗</a>
+        </div>
+        <div style="background:#fff;border-radius:12px;padding:0.8rem 1rem;border:1px solid #eee">
+          <b>3/19–3/22（3 晚）豐崎民宿</b><br>
+          {{addr_toyo}}・6 人 3 房・2 個免費車位<br>
+          入住 15:00–17:00（⚠️ 3/19 要 17:00 前到）・退房 11:00・3/18 前可免費取消<br>
+          <a href="#" data-sec-href="url_toyo" target="_blank" rel="noopener">Airbnb 頁面 ↗</a>
+        </div>
+        <div style="background:#fff;border-radius:12px;padding:0.8rem 1rem;border:1px solid #eee">
+          <b>🚗 ORIX 那霸機場店（外語對應專用櫃檯）</b><br>
+          預約號碼 <b>{{booking}}</b>・WA8 大型廂型車（8 人座）<br>
+          取車 3/18 12:00 → 還車 3/21 19:00<br>
+          租金 ¥47,850＋ETC 卡 ¥550＋免責險 ¥4,400＋安心制度 ¥5,280<br>
+          <b>合計 ¥58,080（店舖付款）</b>・每人約 ¥11,616<br>
+          <span style="color:#BF360C">取車帶：駕照正本＋日文譯本＋護照＋信用卡</span>
+        </div>
+        <div style="background:#fff;border-radius:12px;padding:0.8rem 1rem;border:1px solid #eee">
+          <b>🚐 3/22 Klook 機場接送</b><br>
+          08:30 {{addr_toyo}} 上車 → 那霸機場（免費等候 30 分鐘）
+        </div>
+      </div>
+    </div>
+
+    <!-- ── CHECKLIST ── -->
+    <div class="checklist-wrap">
+      <div class="checklist-title">📝 行前提醒</div>
+
+      <!-- 整體進度條 -->
+      <div class="checklist-progress-bar-wrap">
+        <div class="checklist-progress-bar" id="cl-bar" style="width:0%"></div>
+      </div>
+      <div class="checklist-progress-label" id="cl-label">0 / 7 項完成</div>
+
+      <!-- 各項目 -->
+      <div class="checklist-items" id="cl-items"></div>
+
+      <!-- 統計 -->
+      <div class="checklist-overall" id="cl-overall"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════ TRIP MAP ══════════════ -->
+<section id="tripmap">
+  <div class="page-inner">
+    <div class="section-title" data-eyebrow="02 / Road Atlas">沿著海岸出發</div>
+    <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:0.5rem;margin-bottom:1rem">
+      <p class="text-muted" style="margin:0">各天行程以不同顏色標示，點擊景點圖示可查看詳情</p>
+      <button class="btn btn-sm" onclick="locateMe()"
+        style="background:var(--teal);color:#fff;font-weight:700;flex-shrink:0">
+        📍 顯示我的位置
+      </button>
+    </div>
+
+    <!-- 天數切換 -->
+    <div style="display:flex;gap:0.5rem;flex-wrap:wrap;margin-bottom:1rem;align-items:center" id="tripmap-day-btns">
+      <button class="btn btn-sm tripmap-day-btn active" data-day="0" onclick="filterTripMap(0)"
+        style="background:#444;color:#fff">🗺 全覽</button>
+      <button class="btn btn-sm tripmap-day-btn" data-day="1" onclick="filterTripMap(1)"
+        style="background:#00606422;color:#006064;border:1.5px solid #006064">Day 1 北部</button>
+      <button class="btn btn-sm tripmap-day-btn" data-day="2" onclick="filterTripMap(2)"
+        style="background:#0B6E9A22;color:#0B6E9A;border:1.5px solid #0B6E9A">Day 2 南下中部</button>
+      <button class="btn btn-sm tripmap-day-btn" data-day="3" onclick="filterTripMap(3)"
+        style="background:#4A148C22;color:#4A148C;border:1.5px solid #4A148C">Day 3 那霸市區</button>
+      <button class="btn btn-sm tripmap-day-btn" data-day="4" onclick="filterTripMap(4)"
+        style="background:#BF360C22;color:#BF360C;border:1.5px solid #BF360C">Day 4 南部</button>
+    </div>
+
+    <!-- 色系說明 -->
+    <div style="display:flex;gap:0.75rem;flex-wrap:wrap;margin-bottom:1rem;font-size:0.78rem;font-weight:700">
+      <span style="color:#006064">● Day 1 北部</span>
+      <span style="color:#0B6E9A">● Day 2 南下中部</span>
+      <span style="color:#4A148C">● Day 3 那霸市區</span>
+      <span style="color:#BF360C">● Day 4 南部</span>
+    </div>
+
+    <!-- 地圖容器 -->
+    <div id="tripmap-container" style="height:500px;border-radius:16px;overflow:hidden;border:1.5px solid var(--border);margin-bottom:1.5rem"></div>
+
+    <!-- 路線說明 -->
+    <div id="tripmap-route-info"></div>
+  </div>
+</section>
+
+<!-- ══════════════ ITINERARY ══════════════ -->
+<section id="itinerary">
+  <div class="page-inner">
+    <div class="flex items-center justify-between" style="margin-bottom:1.5rem;">
+      <div class="section-title" data-eyebrow="01 / The Itinerary" style="margin-bottom:0">五日旅行計畫</div>
+      <div id="edit-toggle-wrap" style="display:none">
+        <button class="btn btn-secondary btn-sm" onclick="toggleEditMode()">✏️ 編輯模式</button>
+      </div>
+      <div id="cloud-btn-wrap" style="display:none;margin-left:0.5rem">
+        <button id="cloud-btn" class="btn btn-sm" onclick="activateCloud()"
+          style="background:var(--coral);color:#fff;border:none;font-weight:700">
+          ☁️ 啟用雲端相簿
+        </button>
+      </div>
+    </div>
+    <div id="itinerary-container"></div>
+  </div>
+</section>
+
+<!-- ══════════════ MAP ══════════════ -->
+<section id="map">
+  <div class="page-inner">
+    <div class="section-title" data-eyebrow="03 / Explore">景點與導航</div>
+    <div class="map-grid" id="map-grid"></div>
+  </div>
+</section>
+
+<!-- ══════════════ WEATHER ══════════════ -->
+<section id="weather">
+  <div class="page-inner">
+    <div class="section-title" data-eyebrow="04 / Weather">海島天氣</div>
+    <p class="text-muted" style="margin-bottom:1.5rem;font-weight:600">台北出發地 & 沖繩目的地 ｜ 資料來源：Open-Meteo（每次開啟自動更新）</p>
+
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(380px,1fr));gap:1.5rem;margin-bottom:2rem">
+      <!-- Taipei -->
+      <div class="weather-city-card" id="wx-taipei">
+        <div class="wx-city-header" style="background:linear-gradient(135deg,#1565C0,#1976D2)">
+          <div>
+            <div class="wx-city-name">🇹🇼 台北</div>
+            <div class="wx-city-sub">出發地 · Taipei, Taiwan</div>
+          </div>
+          <div class="wx-now-temp" id="tp-now-temp">--</div>
+        </div>
+        <div class="wx-now-row">
+          <div class="wx-now-item"><span class="wx-icon" id="tp-icon">⏳</span><span id="tp-desc">載入中...</span></div>
+          <div class="wx-now-item">💧 <span id="tp-hum">--</span>%</div>
+          <div class="wx-now-item">💨 <span id="tp-wind">--</span> km/h</div>
+        </div>
+        <div class="wx-forecast" id="tp-forecast"></div>
+      </div>
+
+      <!-- Okinawa -->
+      <div class="weather-city-card" id="wx-okinawa">
+        <div class="wx-city-header" style="background:linear-gradient(135deg,#00695C,#00897B)">
+          <div>
+            <div class="wx-city-name">🇯🇵 那霸・沖繩</div>
+            <div class="wx-city-sub">目的地 · Naha, Okinawa</div>
+          </div>
+          <div class="wx-now-temp" id="ok-now-temp">--</div>
+        </div>
+        <div class="wx-now-row">
+          <div class="wx-now-item"><span class="wx-icon" id="ok-icon">⏳</span><span id="ok-desc">載入中...</span></div>
+          <div class="wx-now-item">💧 <span id="ok-hum">--</span>%</div>
+          <div class="wx-now-item">💨 <span id="ok-wind">--</span> km/h</div>
+        </div>
+        <div class="wx-forecast" id="ok-forecast"></div>
+      </div>
+    </div>
+
+    <!-- March 2027 Climate Note -->
+    <div class="card" style="border-left:4px solid var(--coral);background:linear-gradient(135deg,#FFF8F0,#FFF)">
+      <div style="font-size:1rem;font-weight:800;color:var(--coral);margin-bottom:0.75rem">🗓 3月沖繩氣候小提醒（2027出發參考）</div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:0.75rem">
+        <div class="climate-tip"><div class="ct-icon">🌡</div><div class="ct-label">氣溫</div><div class="ct-val">18–23°C</div><div class="ct-note">涼爽，早晚需外套</div></div>
+        <div class="climate-tip"><div class="ct-icon">🌧</div><div class="ct-label">降雨機率</div><div class="ct-val">30–40%</div><div class="ct-note">偶有短暫陣雨</div></div>
+        <div class="climate-tip"><div class="ct-icon">☀️</div><div class="ct-label">日照</div><div class="ct-val">約5–6小時/天</div><div class="ct-note">紫外線開始增強</div></div>
+        <div class="climate-tip"><div class="ct-icon">👕</div><div class="ct-label">建議穿著</div><div class="ct-val">薄長袖</div><div class="ct-note">帶薄外套 + 折疊傘</div></div>
+      </div>
+    </div>
+
+    <p class="text-muted" style="text-align:center;margin-top:1rem;font-size:0.75rem">
+      ⏱ 天氣資料每次開啟頁面自動更新 · 預報準確度以氣象局為準
+    </p>
+  </div>
+</section>
+
+<!-- ══════════════ WISHES ══════════════ -->
+<section id="wishes">
+  <div class="page-inner">
+    <div class="section-title">🪙 許願池</div>
+    <p class="text-muted" style="margin-bottom:1.25rem;">把這趟旅行想做的事、想吃的食物、想拍的照片⋯⋯全丟進來！</p>
+    <div id="wish-input-row" style="display:none;margin-bottom:1.25rem">
+      <!-- 文字 + 連結輸入 -->
+      <div style="display:flex;gap:0.5rem;margin-bottom:0.5rem">
+        <input type="text" id="wish-text" placeholder="輸入願望、或貼上連結 (http...)" style="flex:1" />
+        <button class="btn btn-coral" onclick="addWish()">丟入 🪙</button>
+      </div>
+      <!-- 連結預覽區 -->
+      <div id="wish-link-preview" style="display:none;background:var(--sand);border:1px solid var(--border);border-radius:10px;padding:0.6rem;margin-bottom:0.5rem;display:flex;gap:0.75rem;align-items:center">
+        <img id="wish-preview-img" src="" style="width:64px;height:64px;object-fit:cover;border-radius:6px;flex-shrink:0" />
+        <div style="flex:1;min-width:0">
+          <div id="wish-preview-title" style="font-size:0.82rem;font-weight:700;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis"></div>
+          <div id="wish-preview-url" style="font-size:0.72rem;color:var(--text-muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis"></div>
+        </div>
+      </div>
+      <!-- 圖片上傳 -->
+      <div style="display:flex;align-items:center;gap:0.5rem">
+        <label style="cursor:pointer;color:var(--ocean);font-size:0.8rem;font-weight:700;display:flex;align-items:center;gap:0.25rem;margin:0">
+          <input type="file" id="wish-img-input" accept="image/*" style="display:none" onchange="handleWishImage(event)" />
+          📷 附上圖片
+        </label>
+        <span id="wish-img-name" style="font-size:0.75rem;color:var(--text-muted)"></span>
+        <button id="wish-img-clear" onclick="clearWishImage()" style="display:none;background:none;border:none;color:var(--coral);font-size:0.75rem;cursor:pointer">✕ 移除</button>
+      </div>
+      <!-- 圖片預覽 -->
+      <div id="wish-img-preview-wrap" style="display:none;margin-top:0.5rem">
+        <img id="wish-img-preview" src="" style="max-height:120px;border-radius:8px;border:1px solid var(--border)" />
+      </div>
+    </div>
+    <p id="wish-login-hint" class="text-muted text-sm" style="margin-bottom:1.25rem;">登入後可以投入願望</p>
+    <div class="wish-pool" id="wish-pool"></div>
+  </div>
+</section>
+
+<!-- ══════════════ ALBUM ══════════════ -->
+<section id="album">
+  <div class="page-inner">
+    <div class="section-title" data-eyebrow="05 / Island Journal">沖繩風景誌</div>
+    <div class="album-tabs">
+      <button class="album-tab active" onclick="switchAlbum('2025')">🌴 2025 初刷回憶</button>
+      <button class="album-tab" onclick="switchAlbum('2027')">✨ 2027 二刷</button>
+    </div>
+    <div class="album-year active" id="album-2025">
+      <div id="upload-zone-2025" style="display:none">
+        <div class="upload-zone" onclick="document.getElementById('file-input-2025').click()">
+          <input type="file" id="file-input-2025" multiple accept="image/*" onchange="handleUpload(event,'2025')" />
+          <div style="font-size:2rem;margin-bottom:0.5rem;">📤</div>
+          <div>點擊上傳 2025 沖繩照片</div>
+          <div style="font-size:0.75rem;margin-top:0.25rem;opacity:0.7">支援 JPG、PNG、HEIC</div>
+        </div>
+      </div>
+      <p id="album-hint-2025" class="text-muted text-sm" style="margin-bottom:1rem;">登入後可上傳照片</p>
+      <div class="album-toolbar" id="album-toolbar-2025"></div>
+      <div class="photo-grid" id="grid-2025"></div>
+      <p id="empty-2025" class="text-muted text-sm" style="text-align:center;padding:2rem 0;">還沒有照片，登入後上傳 2025 沖繩回憶吧！</p>
+    </div>
+    <div class="album-year" id="album-2027">
+      <div id="upload-zone-2027" style="display:none">
+        <div class="upload-zone" onclick="document.getElementById('file-input-2027').click()">
+          <input type="file" id="file-input-2027" multiple accept="image/*" onchange="handleUpload(event,'2027')" />
+          <div style="font-size:2rem;margin-bottom:0.5rem;">📤</div>
+          <div>旅途中上傳 2027 沖繩照片</div>
+        </div>
+      </div>
+      <p id="album-hint-2027" class="text-muted text-sm" style="margin-bottom:1rem;">登入後可上傳照片</p>
+      <div class="future-banner" id="future-banner-2027">
+        <div class="big">✈️</div>
+        <p><strong>2027年3月18日，我們出發！</strong><br>旅途中拍的照片，就上傳到這裡留念。<br>現在還沒有照片——距離出發 <span id="future-days">?</span> 天，期待！</p>
+      </div>
+      <div class="album-toolbar" id="album-toolbar-2027"></div>
+      <div class="photo-grid" id="grid-2027"></div>
+    </div>
+  </div>
+</section>
+
+<script>
+const MEMBERS = {
+  dylan:      { color: '#0B6E9A', emoji: '🎸', name: '景棠', avatar: 'img/avatars/dylan.jpg' },
+  ram921930:  { color: '#E8603A', emoji: '🌊', name: '小良', avatar: 'img/avatars/ram921930.jpg' },
+  gordenhu:   { color: '#1A8C7A', emoji: '🐾', name: '趴趴', avatar: 'img/avatars/gordenhu.jpg' },
+  cky2496:    { color: '#8B5CF6', emoji: '🎯', name: '皮條', avatar: 'img/avatars/cky2496.jpg' },
+  eahonlin:   { color: '#D4A227', emoji: '📷', name: '壹鴻', avatar: 'img/avatars/eahonlin.jpg' },
+};
+
+
+// ── 私密資料：登入後才解密顯示（AES-GCM，金鑰由帳號密碼推導）──
+const SEC_BLOBS = {"dylan":{"s":"NQpZuucK+A8ZmI6L64AAXw==","i":"FhJiXK8cAhPWqjwd","c":"pl49QqAiVCn30iU8ZDcmgAVKy+eitlO9AEZ2E/EH5BDNdWuCPM9pdm5YE7qiK98S3DVEHUH+sicmlwZgrBMyhpj/rDbjnuUsEKlvaO0CbscpCb0zkJAP3kRGplmUK0vf0GXKI8sG32nTepEEnTkYGGVyL6m4FMeoPtI6CPcYUmDjgaLQOaMIPq9bNQsWWNSEwpTXFErv+ouhSr321OcikseyXlXqhhLGldv8TEZDHAhK58tJgrBQ4GF28p6TQ2wHDDp89YmxrbFVRGUhniqnE0clPQQekuX/OCX3mQIhSbAz43Aj6PgLmEqMXuxyT9Iho+mYjMB2SY7a5m7V5seMWV8pBw5Ui/s4MH7Hasw24bAkrk6ldqgb20jzgh0CNv1enSfog2WYJHis2K6Pyov2Qny85EUGfjR3w4q1vAJxHjZojDzW/TDXgI8vClwv8ZE1T8f+QZA/bIyy1MJ5mpQBIuQlbKSvQ+O5OH+0crBM/8T0pt8x8p+dMvh8Gq4dm9EvylUxexkWRVdw5g=="},"ram921930":{"s":"0BtjipE28fo/Bgq7NzU1og==","i":"1pL1UL18LsSjdOZ9","c":"yLDUO4FfLNOzZM/FcqxW/dlGeD3SfApcLHqULqyECSMVINqUlMtyZEXfwNzjUAN+wXxJhLiN77Zrd0INCA8b8luTnTudEwwphyz1Wboh3iOxseZvpHlrOOiluWhq5WTkqnjZRG+SfMiiiXLUTDj88NYxVdpUmtIW+VY+xgLdcd784nzWZnI4xo5N+b/9A0iH1lHbBUtcOjC0+S7EWhBwLNTWErj2kZGuRlB75O6Z7E9PUVdnSW1hn7UgXqbNIqjuvCI4UrUdsL20xubMAwQ0pJbylKxuUOGh6uNFm4+hxT6jCH5ubtyfU8dMXAb5CjmVhs0JO0HSVFehwegY02jKcS8xzOridptZJYKgMLURMV2tsxNGWRz6/3np0GP4D5NE10Vb8+bqzDHpZypg2eU+6KGCZMtYcp8Z3w+xTGzTtgMedlkE5zEngeL5wj09Eqvp8KfQLKwEDwjSE6GGJzcICYBPUlzDcy8hB7jaDJUL16vkLAKbBnEeeeBkmJaT1P+C2qIYejKueLvGgA=="},"gordenhu":{"s":"o/POOL+rYwxKzhlnby+ixw==","i":"Hjs626WIKYA2N1xZ","c":"OwfY65X4c3zPicKbzxERV/wF09Rx0qo205ktz7aYLCrH3UXh7P7lj1B9K5DncKcMSftTTJA3ptAkMtRrcBj1hJLgKw0ZFFXOteIhlE9D5FxjSxCFIXzKiEBlC/kzh0F0sh79feS8AQQ52uuLjUiuRGJoO+IdcclYUCBHVbTUxAUVDPDD2sgd716bsVf423w6kcIu87IFyLURSvGvU0j3CAyx+JCWd6FBUdcDfY9G8CvtsTeQ+DXqVw6LEtZ8T8cCw31oqW5vnexhApJCIaSak/GOs6Mri+ORu8y6rVecfEASIb01xB1QTJOPk6xM4Iyk/hAgSDylAv/mZMW/tV2/cWkL/feJR/ZQQlIJg9RGg4S2W3YSSG09eVqsl8hBycGdkmUmd+xcdVJECutTspnqFj4L1f0VVS7RHdiEfNEllIM9yB2HBcjo4DLajJSWMKCKceY9Irwh6wh2fgaFQhE0eBvcfVK50f5IWxe+cr1saJEWX6YMzWh2Z8uim9Hw7mUop6QFL0gDg4dYZw=="},"cky2496":{"s":"+Bb+qE3ci8vveTcGbwnHww==","i":"xrjfr0I4onRM+qKo","c":"tg++UaqaCY6+OIJh0T0ER6R1d3ZbluY+jN33VBEIPTdepWyXLvKAjidzU/xNf2eY0jPRNkdhC6Ei0cQuZs7H11yYAi9H5ZziTlK1pN0U/xMNm5fIii1JnWzRDRbez+fErjnEQfp9hCL4Z2zAq+brmVxYrp4cuA4PlKV6qfSy3Gem6C8nu8g4ZtK59mxip4gTKaw1xtZXrNHJAqbbkyRxo+t1eMPSxCdV8Kn+yH8rfWEb5xUrgF04n6NzU/CxL29SQ4ICIo/GNMZINlRwhjFuJwaDaipZW1FT5HMhGo8+tglI7LaylMbtAJ7vGNLC1t4fNDpzzqJsHNV2DH1L9KH73TDPBVdohYAn8yEcfsynLh354WLVLZWce92mXSTtMbw0vByfluny1GZAyRBM18GDi2U34NDET9G0pK6jzPKa7KAkC+yWPV8ZGBn1U+dmb91dB8Jc2MGUuMgkP/NZWmRAb3+/Ko9WDO2b16uMDfeMBwJSOnzpmz+viI0lF7AOx8E/ibhZwTrsjFsf/Q=="},"eahonlin":{"s":"3BLFnc5BlFRZRpl3eleUHg==","i":"mvAavqrUEYxpl6+q","c":"cWu3QEAZWcHpzwTjgENRV1mxcWsoALmbyebaZpIp2/TPDfkLnMpeRogdC/P4iicW8OCt5ukwRtk8OFvy6T0e6N54JK0YmwE6rLZEicBNoE9yquRYI8Z+LBUdAT0lkDE7JXF6ZIXk/ruuxkpBKkH0JJ0PLPAOpqhQN17Ej9kxOyyPSOeTfRJZF2RCwoVNZagbSPcBepYAYka8cjICmGXS6/kkRoasyKiT41mgsJv7jgaI8hSj6nM+dcdhUQihl5iC+QOqKdX658UWuqYTauJpfG8u+cr3YfTJof59rsbktu3FLn7Y0PRBV0M3JL/Xk9l/sF4OcPz+r+sLl4jjc0msei2VL2azKTva24Wf5ju+RyF10G59xRqwKCICXUEI8TVbOUqKG+6wKAoxTuC/tm4IqXjvN7+Ht4FW2nJ2lZQ6FWQYGUoYHZe6afDY6rnwsteTBpALwwLpYCfwr96xxsnabirHOm8dMW7wNYvLOgM6SowWoW81fNMdYtpbhns1MtLGHrVh4rNSGHsWSw=="}};
+window.SECRETS = null;
+try { const ss = sessionStorage.getItem('sec609'); if (ss) window.SECRETS = JSON.parse(ss); } catch (e) {}
+const _b64 = t => Uint8Array.from(atob(t), ch => ch.charCodeAt(0));
+async function unlockSecrets(u, pw) {
+  const b = SEC_BLOBS[u]; if (!b) return null;
+  try {
+    const base = await crypto.subtle.importKey('raw', new TextEncoder().encode(u + ':' + pw), 'PBKDF2', false, ['deriveKey']);
+    const key = await crypto.subtle.deriveKey({ name:'PBKDF2', salt:_b64(b.s), iterations:250000, hash:'SHA-256' }, base, { name:'AES-GCM', length:256 }, false, ['decrypt']);
+    const pt = await crypto.subtle.decrypt({ name:'AES-GCM', iv:_b64(b.i) }, key, _b64(b.c));
+    return JSON.parse(new TextDecoder().decode(pt));
+  } catch (e) { return null; }
+}
+const SEC_LOCK = '🔒登入後顯示';
+function fillSec(str) { return str.replace(/\{\{(\w+)\}\}/g, (m, k) => (window.SECRETS && SECRETS[k]) ? SECRETS[k] : SEC_LOCK); }
+function applySecrets(root) {
+  root = root || document.body;
+  const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+  let n; while ((n = w.nextNode())) {
+    if (n._o === undefined) { if (n.nodeValue.indexOf('{{') < 0) continue; n._o = n.nodeValue; }
+    n.nodeValue = fillSec(n._o);
+  }
+  root.querySelectorAll && root.querySelectorAll('a[href*="%7B%7B"], a[href*="{{"]').forEach(a => { a.dataset.secHref = decodeURIComponent(a.getAttribute('href')).replace(/[{}]/g,''); });
+  root.querySelectorAll && root.querySelectorAll('a[data-sec-href]').forEach(a => {
+    const v = window.SECRETS && SECRETS[a.dataset.secHref];
+    if (v) { a.href = v; a.style.opacity = ''; a.onclick = null; }
+    else { a.href = '#'; a.style.opacity = '.55'; a.onclick = e => { e.preventDefault(); showToast('🔒 請先登入才能查看'); openAuth(); }; }
+  });
+}
+new MutationObserver(ms => { for (const m of ms) m.addedNodes.forEach(nd => { if (nd.nodeType === 1) applySecrets(nd); else if (nd.nodeType === 3 && nd.nodeValue.indexOf('{{') >= 0) { nd._o = nd.nodeValue; nd.nodeValue = fillSec(nd._o); } }); })
+  .observe(document.documentElement, { childList:true, subtree:true });
+document.addEventListener('DOMContentLoaded', () => applySecrets());
+
+const GITHUB = {
+  token: null,
+  owner: 'eahonlin-cell',
+  repo:  '609-okinawa',
+  branch: 'main',
+  _k: () => (window.SECRETS && SECRETS.token) || null,
+};
+function getToken() {
+  if (GITHUB.token) return GITHUB.token;
+  GITHUB.token = sessionStorage.getItem('gh_tok') || null;
+  return GITHUB.token;
+}
+async function activateCloud() {
+  if (!(window.SECRETS && SECRETS.token)) { showToast('🔒 請先登入'); openAuth(); return; }
+  GITHUB.token = GITHUB._k();
+  sessionStorage.setItem('gh_tok', GITHUB.token);
+  // 更新行程頁按鈕
+  const cb = document.getElementById('cloud-btn');
+  if (cb) { cb.textContent = '☁️ 已啟用'; cb.disabled = true; cb.style.background = 'var(--teal)'; cb.style.color = '#fff'; }
+  // 更新 nav 按鈕
+  const nb = document.getElementById('cloud-nav-btn');
+  if (nb) { nb.textContent = '☁️ 已啟用'; nb.disabled = true; nb.style.background = 'var(--teal)'; }
+  await _loadAlbumFromGitHub();
+  renderChecklist();
+  showToast('雲端已啟用！照片已載入 ☁️');
+}
+
+async function githubUploadPhoto(filename, base64data, year) {
+  // 檢查重複：比對現有照片的原始檔名
+  const existing = photos[year] || [];
+  const isDup = existing.some(p => p.filename === filename);
+  if (isDup) return { skip: true, filename };
+
+  const safeName = filename.replace(/[^a-zA-Z0-9._-]/g, '_');
+  const path = `photos/${year}/${Date.now()}_${safeName}`;
+  const body = JSON.stringify({
+    message: `Upload: ${safeName}`,
+    content: base64data,
+    branch: GITHUB.branch,
+  });
+  const res = await fetch(
+    `https://api.github.com/repos/${GITHUB.owner}/${GITHUB.repo}/contents/${path}`,
+    { method: 'PUT', headers: {
+        'Authorization': `token ${getToken()}`,
+        'Content-Type': 'application/json',
+        'Accept': 'application/vnd.github.v3+json',
+    }, body }
+  );
+  const d = await res.json();
+  if (res.ok) return { url: d.content.download_url, path, filename };
+  throw new Error(d.message || 'Upload failed');
+}
+
+async function githubLoadPhotos(year) {
+  try {
+    const res = await fetch(
+      `https://api.github.com/repos/${GITHUB.owner}/${GITHUB.repo}/contents/photos/${year}`,
+      { headers: { 'Authorization': `token ${getToken()}`, 'Accept': 'application/vnd.github.v3+json' } }
+    );
+    if (!res.ok) return [];
+    const files = await res.json();
+    return files.filter(f => /\.(jpg|jpeg|png|gif|heic|webp)$/i.test(f.name))
+                .map(f => ({
+                  id: f.sha, sha: f.sha, path: f.path,
+                  filename: f.name.replace(/^\d+_/,''),
+                  src: f.download_url,
+                  caption: f.name.replace(/^\d+_/,'').replace(/\.[^.]+$/,''),
+                  author: '成員', time: ''
+                }));
+  } catch { return []; }
+}
+
+const ITINERARY = [
+  {
+    day: 1, date: '3/18（四）', theme: '🚗 取車 ＋ 古宇利 ＋ 名護',
+    color: '#0B6E9A',
+    items: [
+      { time: '08:00', title: '✈ CI120 桃園起飛', note: '台灣時間 08:00 = 日本時間 09:00\n⏰ 以下行程全部為日本時間（比台灣快 1 小時）' },
+      { time: '10:45', title: '那霸機場入境', note: 'CI120 抵達，辦入境、領行李' },
+      { time: '11:15', title: '搭 ORIX 接駁車 → 那霸機場店', note: '入境後到接駁車乘車處，約 10–20 分鐘' },
+      { time: '12:00', title: '🚗 ORIX 那霸機場店 取車', note: '外語對應專用櫃檯 / 預約號碼 {{booking}} / 電話 098-851-0543\nWA8 大型廂型車 / 店舖付款 ¥58,080 / 確認車況拍照\n⚠️ 帶駕照正本＋日文譯本＋護照＋信用卡' },
+      { time: '12:30', title: '高速公路北上（約 75 分鐘）', note: '沖繩自動車道 → 許田 IC → 古宇利大橋' },
+      { time: '13:45', title: '🍤 午餐：古宇利蝦蝦飯（KOURI SHRIMP）', note: '今歸仁村古宇利 / 0980-56-1242\n⚠️ 內用只到 15:00，先吃午餐再逛（取車延誤就直接衝這裡）' },
+      { time: '15:00', title: '🌊 古宇利海洋塔', note: '今歸仁村古宇利 538 / 0980-56-1616 / 大人 1,000 日圓 / 最後入園 17:30' },
+      { time: '16:30', title: '☕ 許田休息站（道の駅 許田）', note: '名護市許田 17-1 / 0980-54-0880 / 8:30–19:00\n💡 買明天海中展望塔折扣票、土產、天婦羅' },
+      { time: '17:30', title: '🏠 oasis house 入住', note: '{{addr_oasis}} / 一棟包棟・4 房・3 個免費車位' },
+      { time: '19:30', title: '🎶 晚餐：民謠居酒屋 ゆいなぐ', note: '名護市世冨慶 438-3 / 0980-43-6370 / 從民宿步行\n⚠️ 需訂位（5 人），確認民謠表演場次與費用' },
+      { time: '住宿', title: '🏠 oasis house（名護）', note: 'Airbnb：{{url_oasis}}' },
+    ]
+  },
+  {
+    day: 2, date: '3/19（五）', theme: '🌊 西海岸南下 ＋ 豐崎',
+    color: '#006064',
+    items: [
+      { time: '09:00', title: 'oasis house 退房', note: '早餐、整理行李' },
+      { time: '09:30', title: '🐠 部瀨名海中公園（海中展望塔）', note: '名護市喜瀬 1744-1 / 0980-52-3379\n海中展望塔＋玻璃底船（視海況）/ 約 90 分鐘' },
+      { time: '11:30', title: '🌿 萬座毛', note: '恩納村恩納 2767 / 098-966-8080 / 入場 100 日圓 / 約 45 分鐘' },
+      { time: '13:00', title: '🍔 午餐：A&W 美濱店', note: '北谷町美浜 / 098-936-9005 / Root Beer 必點' },
+      { time: '14:20', title: '⛩ 普天滿宮', note: '宜野灣市普天間 1-27-10 / 098-892-3344 / 免費\n地下鐘乳石洞現場登記帶領入洞 / ⚠️ 洞內禁止拍照' },
+      { time: '16:00', title: '🏠 豐崎民宿 Check-in', note: '{{addr_toyo}}（GPS {{gps_toyo}}）\n⚠️ 入住時間 15:00–17:00，一定要 17:00 前到' },
+      { time: '17:00', title: '🔧 Kohnan PRO 豐崎店（候選）', note: '098-840-5751 / 工具賣場，時間不夠可跳過' },
+      { time: '18:30', title: '🥩 晚餐：燒肉夢丸 豐崎 TOMITON 店', note: '098-995-9880 / ⚠️ 需訂位（5 人）/ 建議中階吃到飽方案' },
+      { time: '20:30', title: '🛒 超市採買', note: 'TOMITON 附近\n💡 備案：瀨長島 Umikaji Terrace 夜景，開車約 10 分鐘' },
+      { time: '住宿', title: '🏠 豐崎民宿（第 1 晚）', note: 'Airbnb：{{url_toyo}}' },
+    ]
+  },
+  {
+    day: 3, date: '3/20（六）', theme: '🏯 世界遺產 ＋ 那霸（日本連假，人多）',
+    color: '#4A148C',
+    items: [
+      { time: '09:00', title: '🌿 識名園（世界遺產）', note: '那霸市真地 421-7 / 098-855-5936 / ⚠️ 週三公休 / 約 75 分鐘' },
+      { time: '10:30', title: '🏯 首里城', note: '那霸市首里金城町 1-2 / 098-886-2020\n⚠️ 正殿 2026/11/23 重新開放，需事前預約，大人 1,000 日圓\n連假人多，停車場早點到' },
+      { time: '12:40', title: '🏮 西來院（達磨寺）', note: '那霸市首里赤田町 1-5-1 / 098-884-1077 / 免費 / 首里城步行約 8 分鐘' },
+      { time: '13:20', title: '🍜 午餐：首里茶房 美里うどぅん', note: '098-894-4177 / 確認能否預約\n飯後步行回首里城停車場' },
+      { time: '14:40', title: '開車前往波上宮', note: '停車備案：波上宮停車場 → 若狹海濱公園 → 波之上綠地' },
+      { time: '15:20', title: '⛩ 波上宮・波上海灘', note: '那霸市若狭 1-25-11 / 098-868-3697 / 免費 / 約 60 分鐘' },
+      { time: '17:00', title: '🍜 晚餐：拉麵 暖暮 糸滿店', note: '098-995-3969' },
+      { time: '18:15', title: '🛍 MEGA 唐吉訶德 豐見城店', note: '0570-550-539（電話導航可能不支援 0570）\n⚠️ 帶護照，免稅品回國時要到海關機台確認 / 預留 2 小時' },
+      { time: '住宿', title: '🏠 豐崎民宿（第 2 晚）', note: '' },
+    ]
+  },
+  {
+    day: 4, date: '3/21（日）', theme: '🐟 南部 ＋ 海軍壕 ＋ 水族館',
+    color: '#BF360C',
+    items: [
+      { time: '09:00', title: '⛩ 齋場御嶽（世界遺產）', note: '導航到「南城市地域物產館」停車、買票 / 098-949-1899 / 300 日圓 / 約 75 分鐘' },
+      { time: '10:40', title: '🦑 奧武島 天婦羅', note: '中本鮮魚天婦羅 098-948-3583 / 大城天婦羅 098-948-4530\n⚠️ 若糸滿有馬拉松（管制到中午），在這裡多待，12:00 再出發' },
+      { time: '12:30', title: '🐟 午餐：糸滿魚市場（お魚センター）', note: '糸滿市西崎町 4-19 / 098-992-2803 / 10:00–19:00\n自選刺身組海鮮丼' },
+      { time: '14:00', title: '⚔ 舊海軍司令部壕', note: '豐見城市豐見城 236 / 098-850-4055 / 大人 600 日圓 / 最後入場 16:30' },
+      { time: '15:30', title: '🐋 DMM かりゆし水族館', note: '豐見城市豐崎 3-35（iias 沖繩豐崎 2F）/ 大人 2,800 日圓 / 約 75 分鐘\n導航輸入「イーアス沖縄豊崎」，購物中心停車場免費' },
+      { time: '17:30', title: '⛽ 加滿油 → 🚗 ORIX 還車', note: '⚠️ 19:00 前還車 / 加油收據要保留 / 先回民宿放東西再還車也可以\n還車後步行回豐崎民宿' },
+      { time: '18:30', title: '🥗 晚餐：沖繩菜園自助餐 Karakara', note: '098-840-2280 / ⚠️ 需訂位（5 人）/ 還車後交通待確認（步行或計程車）' },
+      { time: '住宿', title: '🏠 豐崎民宿（第 3 晚）', note: '整理行李' },
+    ]
+  },
+  {
+    day: 5, date: '3/22（一）', theme: '✈ CI121 回台',
+    color: '#E8603A',
+    items: [
+      { time: '07:00', title: '早餐 ＋ 整理行李', note: '' },
+      { time: '08:00', title: '豐崎民宿 退房', note: '' },
+      { time: '08:30', title: '🚐 Klook 機場接送 豐崎→機場', note: '{{addr_toyo}} 上車 / 免費等候 30 分鐘 / 約 15 分鐘' },
+      { time: '08:45', title: '🧾 先退稅：海關機台確認（託運前）', note: '帶唐吉訶德免稅品＋護照到海關機台刷護照\n⚠️ 免稅品先不要打包到行李箱深處' },
+      { time: '09:15', title: 'CI121 報到 ＋ 託運 ＋ 安檢', note: '那霸機場國際線 / 之後逛機場免稅店' },
+      { time: '11:55', title: '✈ CI121 起飛', note: '那霸 → 桃園 / 約 1 小時 35 分' },
+      { time: '12:30', title: '抵達桃園國際機場', note: '台灣時間 12:30 / 平安返台！' },
+    ]
+  },
+];
+
+const SPOTS = [
+  { emoji:'🍤', name:'古宇利蝦蝦飯', area:'今歸仁村古宇利', note:'古宇利大橋入口旁 / 無法訂位現場排隊 / 必點辣味蒜蓉蝦＋牛肉', maps:'https://maps.google.com/?q=KOURI+SHRIMP+古宇利', day:1, lat:26.6880, lng:128.0262, mapcode:'', tel:'0980-56-1242' },
+  { emoji:'🌊', name:'古宇利海洋塔', area:'今歸仁村', note:'大人 1,000 日圓 / 最後入園 17:30 / 360度海景瞭望台', maps:'https://maps.google.com/?q=古宇利海洋タワー,今帰仁', day:1, lat:26.700243, lng:128.024242, mapcode:'', tel:'0980-56-1616' },
+  { emoji:'☕', name:'道の駅 許田', area:'名護市', note:'全年無休 / 8:30開 / 折扣票土產 / 必吃天婦羅・サーターアンダギー', maps:'https://maps.google.com/?q=道の駅許田,名護', day:1, lat:26.592300, lng:127.980400, mapcode:'', tel:'0980-54-0880' },
+  { emoji:'🐠', name:'海中展望塔', area:'名護市本部（部瀬名岬）', note:'NT$200 / 水中觀景台 / 沖繩唯一', maps:'https://maps.google.com/?q=ブセナ海中公園,名護', day:2, lat:26.529500, lng:127.876000, mapcode:'', tel:'0980-52-3379' },
+  { emoji:'🌿', name:'萬座毛', area:'恩納村', note:'入場 100 日圓 / 象鼻岩斷崖絕景 / 約 45 分鐘', maps:'https://maps.google.com/?q=万座毛,恩納', day:2, lat:26.397800, lng:127.752800, mapcode:'206 312 097*55', tel:'098-966-8080' },
+  { emoji:'⛩', name:'普天滿宮', area:'宜野灣市', note:'免費 / 地下鐘乳石洞 / ⚠ 洞內禁拍', maps:'https://maps.google.com/?q=普天満宮,宜野湾', day:2, lat:26.290064, lng:127.776832, mapcode:'', tel:'098-892-3344' },
+  { emoji:'⚔', name:'舊海軍司令部壕', area:'豐見城市', note:'大人 600 日圓 / 最後入場 16:30 / 二戰地下隧道 / 請保持肅穆', maps:'https://maps.google.com/?q=旧海軍司令部壕,豊見城', day:4, lat:26.186196, lng:127.676471, mapcode:'', tel:'098-850-4055' },
+  { emoji:'🌅', name:'瀨長島 Umikaji Terrace', area:'豐見城市', note:'備案（離民宿 10 分鐘）/ 免費入島 / 黃昏看飛機起降最美', maps:'https://maps.google.com/?q=瀬長島,豊見城', day:2, lat:26.174898, lng:127.642237, mapcode:'', tel:'098-851-7446' },
+  { emoji:'🏠', name:'豐崎民宿', area:'豐崎住宿區（{{addr_toyo}}）', note:'3/19–3/22 住宿 / 入住 15:00–17:00 / 退房 11:00 / 2 個免費車位', maps:'{{maps_toyo}}', day:2, lat:26.1575, lng:127.6560, mapcode:'' },
+  { emoji:'🌿', name:'識名園', area:'那霸市', note:'NT$85 / ⚠ 週三公休 / 世界遺產', maps:'https://maps.google.com/?q=識名園,那覇', day:3, lat:26.204837, lng:127.714884, mapcode:'', tel:'098-855-5936' },
+  { emoji:'🏯', name:'首里城', area:'那霸市首里', note:'世界遺產 / 正殿已重新開放（需事前預約）/ 大人 1,000 日圓 / 外圍免費', maps:'https://maps.google.com/?q=首里城,那覇', day:3, lat:26.216857, lng:127.719259, mapcode:'', tel:'098-886-2020' },
+  { emoji:'🏮', name:'西來院（達磨寺）', area:'那霸市首里', note:'免費 / 達磨娃娃 / 可收御朱印', maps:'https://maps.google.com/?q=西来院,那覇首里', day:3, lat:26.217230, lng:127.722060, mapcode:'', tel:'098-884-1077' },
+  { emoji:'⛩', name:'波上宮', area:'那霸市', note:'沖繩最古老神社 / 免費 / 旁有波上海灘', maps:'https://maps.google.com/?q=波上宮,那覇', day:3, lat:26.220737, lng:127.671101, mapcode:'', tel:'098-868-3697' },
+  { emoji:'🐟', name:'糸満お魚センター', area:'糸満市', note:'10:00–19:00 / 漁協直營 / 自選刺身組海鮮丼 / 上午最新鮮', maps:'https://maps.google.com/?q=糸満漁業協同組合お魚センター', day:4, lat:26.131000, lng:127.662000, mapcode:'', tel:'098-992-2803' },
+  { emoji:'🦑', name:'奥武島天婦羅', area:'南城市', note:'もずく天・魚天必點 / 每個 60–120 日圓 / 大城店週一公休', maps:'https://maps.google.com/?q=奥武島,沖縄', day:4, lat:26.131466, lng:127.772097, mapcode:'', tel:'098-948-3583' },
+  { emoji:'⛩', name:'齋場御嶽', area:'南城市', note:'門票 300 日圓（在南城市地域物產館買票）/ 世界遺產 / 免費停車場在物產館・知念岬公園\n導航可輸入電話 098-949-1899', maps:'https://maps.google.com/?q=南城市地域物産館', day:4, lat:26.172300, lng:127.827100, mapcode:'', tel:'098-949-1899' },
+  { emoji:'🐋', name:'DMM かりゆし水族館', area:'豐見城市豐崎（iias 沖繩豐崎）', note:'大人 2,800 日圓 / 室內 / 沉浸式體驗 / 購物中心停車場', maps:'https://maps.google.com/?q=DMMかりゆし水族館,豊見城市豊崎', day:4, lat:26.158800, lng:127.650500, mapcode:'232 543 400*25（未確認）', tel:'' },
+];
+
+const DAY_BADGE = ['', 'badge-ocean','badge-ocean','badge-teal','badge-gold','badge-coral'];
+
+// ── STATE ──
+let currentUser = null;
+let editMode = false;
+let wishes = [];
+let photos = { '2025': [], '2027': [] };
+let currentAlbum = '2025';
+
+// ── STORAGE HELPERS ──
+async function storeGet(k) {
+  try { const r = await window.storage.get(k); return r ? JSON.parse(r.value) : null; } catch { return null; }
+}
+async function storeSet(k, v) {
+  try { await window.storage.set(k, JSON.stringify(v)); } catch {}
+}
+
+// ── ACTIVITY LOG ──
+const LOG_KEYS = { login: 'log_login_609', edit: 'log_edit_609', photo: 'log_photo_609' };
+const MAX_LOG = 100;
+
+// GitHub logs.json 路徑
+const LOGS_PATH = 'logs/logs.json';
+
+async function ghGetLogs() {
+  if (!getToken()) return null;
+  try {
+    const res = await fetch(
+      `https://api.github.com/repos/${GITHUB.owner}/${GITHUB.repo}/contents/${LOGS_PATH}`,
+      { headers: { 'Authorization': `token ${getToken()}`, 'Accept': 'application/vnd.github.v3+json' },
+        cache: 'no-store' }
+    );
+    if (!res.ok) return null;
+    const d = await res.json();
+    const content = JSON.parse(base64ToUtf8(d.content));
+    return { data: content, sha: d.sha };
+  } catch { return null; }
+}
+
+function utf8ToBase64(str) {
+  const bytes = new TextEncoder().encode(str);
+  let bin = '';
+  bytes.forEach(b => bin += String.fromCharCode(b));
+  return btoa(bin);
+}
+function base64ToUtf8(b64) {
+  const bin = atob(b64.replace(/\n/g,''));
+  const bytes = new Uint8Array([...bin].map(c => c.charCodeAt(0)));
+  return new TextDecoder().decode(bytes);
+}
+
+async function ghSetLogs(allLogs, sha) {
+  if (!getToken()) return;
+  const content = utf8ToBase64(JSON.stringify(allLogs, null, 0));
+  const body = JSON.stringify({
+    message: '📋 更新活動歷程',
+    content,
+    branch: GITHUB.branch,
+    ...(sha ? { sha } : {})
+  });
+  try {
+    await fetch(
+      `https://api.github.com/repos/${GITHUB.owner}/${GITHUB.repo}/contents/${LOGS_PATH}`,
+      { method: 'PUT', headers: {
+          'Authorization': `token ${getToken()}`,
+          'Content-Type': 'application/json',
+          'Accept': 'application/vnd.github.v3+json',
+        }, body }
+    );
+  } catch(e) { console.warn('Log sync failed:', e); }
+}
+
+async function appendLog(type, entry) {
+  const newEntry = { ...entry, ts: new Date().toISOString() };
+
+  // 1. 先更新本機
+  const localLogs = (await storeGet(LOG_KEYS[type])) || [];
+  localLogs.unshift(newEntry);
+  if (localLogs.length > MAX_LOG) localLogs.length = MAX_LOG;
+  await storeSet(LOG_KEYS[type], localLogs);
+  renderLogs();
+
+  // 2. 若有 token，同步到 GitHub
+  if (!getToken()) return;
+  try {
+    const result = await ghGetLogs();
+    const allLogs = result?.data || { login: [], edit: [], photo: [] };
+    const sha = result?.sha || null;
+    allLogs[type] = allLogs[type] || [];
+    allLogs[type].unshift(newEntry);
+    if (allLogs[type].length > MAX_LOG) allLogs[type].length = MAX_LOG;
+    await ghSetLogs(allLogs, sha);
+    // 同步回本機（確保與 GitHub 一致）
+    await storeSet(LOG_KEYS.login, allLogs.login || []);
+    await storeSet(LOG_KEYS.edit,  allLogs.edit  || []);
+    await storeSet(LOG_KEYS.photo, allLogs.photo || []);
+  } catch(e) { console.warn('GitHub log sync error:', e); }
+}
+
+function memberColor(name) {
+  const m = Object.values(MEMBERS).find(x => x.name === name);
+  return m ? m.color : '#888';
+}
+function memberEmoji(name) {
+  const m = Object.values(MEMBERS).find(x => x.name === name);
+  return m ? m.emoji : '👤';
+}
+
+function fmtTime(iso) {
+  const d = new Date(iso);
+  return d.toLocaleDateString('zh-TW') + ' ' + d.toLocaleTimeString('zh-TW', {hour:'2-digit',minute:'2-digit'});
+}
+
+async function renderLogs() {
+  // 優先從 GitHub 讀（跨裝置同步），fallback 本機
+  let loginLogs, editLogs, photoLogs;
+  const gh = await ghGetLogs();
+  if (gh?.data) {
+    loginLogs = gh.data.login || [];
+    editLogs  = gh.data.edit  || [];
+    photoLogs = gh.data.photo || [];
+    // 同步到本機快取
+    await storeSet(LOG_KEYS.login, loginLogs);
+    await storeSet(LOG_KEYS.edit,  editLogs);
+    await storeSet(LOG_KEYS.photo, photoLogs);
+  } else {
+    [loginLogs, editLogs, photoLogs] = await Promise.all([
+      storeGet(LOG_KEYS.login),
+      storeGet(LOG_KEYS.edit),
+      storeGet(LOG_KEYS.photo),
+    ]);
+    loginLogs = loginLogs || [];
+    editLogs  = editLogs  || [];
+    photoLogs = photoLogs || [];
+  }
+
+  function logItem(l, type) {
+    const color = memberColor(l.name);
+    const emoji = memberEmoji(l.name);
+    let badge = '', action = '', detail = '';
+    if (type === 'login') {
+      badge = l.action === 'login'
+        ? '<span class="log-badge log-badge-in">登入</span>'
+        : '<span class="log-badge log-badge-out">登出</span>';
+      action = l.action === 'login' ? '登入了網站' : '登出了網站';
+    } else if (type === 'edit') {
+      badge = '<span class="log-badge log-badge-edit">編輯</span>';
+      action = `修改了 Day ${l.day} 備注`;
+      detail = l.preview ? `"${l.preview}"` : '';
+    } else if (type === 'photo') {
+      const isDel = l.action === 'delete';
+      badge = isDel
+        ? '<span class="log-badge log-badge-del">刪除</span>'
+        : '<span class="log-badge log-badge-photo">上傳</span>';
+      action = isDel ? `刪除了 ${l.count||1} 張照片` : `上傳了 ${l.count||1} 張照片`;
+      detail = l.album ? `相簿：${l.album === '2025' ? '2025 初刷' : '2027 二刷'}` : '';
+    }
+    return `<div class="log-item">
+      <div class="log-avatar" style="background:${color}">${emoji}</div>
+      <div class="log-body">
+        <div><span class="log-name">${l.name}</span><span class="log-action">${action}</span>${badge}</div>
+        ${detail ? `<div class="log-detail">${detail}</div>` : ''}
+        <div class="log-time">🕐 ${fmtTime(l.ts)}</div>
+      </div>
+    </div>`;
+  }
+
+  const ll = document.getElementById('login-log-list');
+  const el = document.getElementById('edit-log-list');
+  const pl = document.getElementById('photo-log-list');
+  const lc = document.getElementById('login-log-count');
+  const ec = document.getElementById('edit-log-count');
+  const pc = document.getElementById('photo-log-count');
+
+  if (ll) ll.innerHTML = loginLogs.length
+    ? loginLogs.map(l => logItem(l,'login')).join('')
+    : '<div class="log-empty">尚無登入紀錄</div>';
+  if (el) el.innerHTML = editLogs.length
+    ? editLogs.map(l => logItem(l,'edit')).join('')
+    : '<div class="log-empty">尚無編輯紀錄</div>';
+  if (pl) pl.innerHTML = photoLogs.length
+    ? photoLogs.map(l => logItem(l,'photo')).join('')
+    : '<div class="log-empty">尚無照片操作紀錄</div>';
+  if (lc) lc.textContent = `共 ${loginLogs.length} 筆`;
+  if (ec) ec.textContent = `共 ${editLogs.length} 筆`;
+  if (pc) pc.textContent = `共 ${photoLogs.length} 筆`;
+  const hint = document.getElementById('log-sync-hint');
+  if (hint) {
+    hint.textContent = gh?.data
+      ? `☁️ 已從 GitHub 同步（${new Date().toLocaleTimeString('zh-TW',{hour:'2-digit',minute:'2-digit'})}）`
+      : '📱 本機資料（啟用雲端後可跨裝置同步）';
+  }
+}
+
+// ── INIT ──
+const WX_CODE = {
+  0:'☀️ 晴天', 1:'🌤 大致晴', 2:'⛅ 局部多雲', 3:'☁️ 陰天',
+  45:'🌫 霧', 48:'🌫 霧淞',
+  51:'🌦 毛毛雨', 53:'🌦 毛毛雨', 55:'🌧 毛毛雨',
+  61:'🌧 小雨', 63:'🌧 中雨', 65:'🌧 大雨',
+  71:'🌨 小雪', 73:'🌨 中雪', 75:'❄️ 大雪',
+  80:'🌦 陣雨', 81:'🌧 陣雨', 82:'⛈ 強陣雨',
+  95:'⛈ 雷雨', 96:'⛈ 雷雨夾雹', 99:'⛈ 強雷雨',
+};
+const WX_ICON_ONLY = {
+  0:'☀️', 1:'🌤', 2:'⛅', 3:'☁️', 45:'🌫', 48:'🌫',
+  51:'🌦', 53:'🌦', 55:'🌧', 61:'🌧', 63:'🌧', 65:'🌧',
+  71:'🌨', 73:'🌨', 75:'❄️', 80:'🌦', 81:'🌧', 82:'⛈',
+  95:'⛈', 96:'⛈', 99:'⛈',
+};
+const WEEKDAYS = ['日','一','二','三','四','五','六'];
+
+async function fetchWeather(lat, lon, ids) {
+  const url = `https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}`
+    + `&current=temperature_2m,weathercode,windspeed_10m,relativehumidity_2m`
+    + `&daily=weathercode,temperature_2m_max,temperature_2m_min,precipitation_probability_max`
+    + `&timezone=auto&forecast_days=7`;
+  try {
+    const res = await fetch(url);
+    const d = await res.json();
+    const c = d.current;
+    document.getElementById(ids.temp).textContent = Math.round(c.temperature_2m) + '°C';
+    document.getElementById(ids.icon).textContent = WX_ICON_ONLY[c.weathercode] || '🌡';
+    document.getElementById(ids.desc).textContent = (WX_CODE[c.weathercode] || '').replace(/^[^ ]+ /,'');
+    document.getElementById(ids.hum).textContent = Math.round(c.relativehumidity_2m);
+    document.getElementById(ids.wind).textContent = Math.round(c.windspeed_10m);
+    const fc = document.getElementById(ids.forecast);
+    fc.innerHTML = d.daily.time.map((t, i) => {
+      const dt = new Date(t);
+      const wd = WEEKDAYS[dt.getDay()];
+      const rain = d.daily.precipitation_probability_max[i];
+      return `<div class="wx-day">
+        <div class="wx-day-label">${i===0?'今天':'週'+wd}</div>
+        <div class="wx-day-icon">${WX_ICON_ONLY[d.daily.weathercode[i]]||'🌡'}</div>
+        <div class="wx-day-hi">${Math.round(d.daily.temperature_2m_max[i])}°</div>
+        <div class="wx-day-lo">${Math.round(d.daily.temperature_2m_min[i])}°</div>
+        <div class="wx-day-rain">💧${rain??'--'}%</div>
+      </div>`;
+    }).join('');
+  } catch(e) {
+    document.getElementById(ids.desc).textContent = '無法載入，請確認網路連線';
+  }
+}
+
+function loadWeather() {
+  fetchWeather(25.0478, 121.5319, {
+    temp:'tp-now-temp', icon:'tp-icon', desc:'tp-desc', hum:'tp-hum', wind:'tp-wind', forecast:'tp-forecast'
+  });
+  fetchWeather(26.2124, 127.6809, {
+    temp:'ok-now-temp', icon:'ok-icon', desc:'ok-desc', hum:'ok-hum', wind:'ok-wind', forecast:'ok-forecast'
+  });
+}
+
+async function githubDeletePhoto(path, sha) {
+  const res = await fetch(
+    `https://api.github.com/repos/${GITHUB.owner}/${GITHUB.repo}/contents/${path}`,
+    { method: 'DELETE', headers: {
+        'Authorization': `token ${getToken()}`,
+        'Content-Type': 'application/json',
+        'Accept': 'application/vnd.github.v3+json',
+      },
+      body: JSON.stringify({ message: `Delete photo: ${path}`, sha, branch: GITHUB.branch })
+    }
+  );
+  if (!res.ok) { const d = await res.json(); throw new Error(d.message || 'Delete failed'); }
+  return true;
+}
+
+async function deletePhoto(id, year, event) {
+  event.stopPropagation();
+  if (!currentUser) { showToast('請先登入'); return; }
+  if (!getToken()) { showToast('請先啟用雲端相簿'); return; }
+  if (!confirm('確定要刪除這張照片嗎？')) return;
+  const photo = photos[year].find(p => String(p.id) === String(id));
+  if (!photo) return;
+  showToast('刪除中...');
+  try {
+    await githubDeletePhoto(photo.path, photo.sha);
+    photos[year] = photos[year].filter(p => String(p.id) !== String(id));
+    renderAlbum(year);
+    showToast('已刪除 🗑');
+  } catch(e) {
+    showToast('刪除失敗：' + e.message);
+  }
+}
+
+async function init() {
+  // 手機版：顯示底部 tab bar
+  function checkMobile() {
+    const isMobile = window.innerWidth <= 640;
+    const bottomTab = document.getElementById('bottom-tab');
+    const topNav = document.getElementById('top-nav');
+    if (bottomTab) bottomTab.style.display = isMobile ? 'flex' : 'none';
+    if (topNav) {
+      topNav.style.display = isMobile ? 'none' : 'flex';
+      topNav.style.position = isMobile ? 'static' : 'sticky';
+    }
+    document.body.style.paddingBottom = isMobile ? '64px' : '';
+    document.body.style.paddingTop = '0';
+  }
+  checkMobile();
+  window.addEventListener('resize', checkMobile);
+
+  // 顯示 PWA 安裝提示
+  const isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent);
+  const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone;
+  if (isIOS && !isStandalone) {
+    const bar = document.getElementById('pwa-install-bar');
+    if (bar) {
+      bar.style.display = 'flex';
+      bar.querySelector('button:first-of-type').textContent = '教我';
+      bar.querySelector('button:first-of-type').onclick = () => {
+        showToast('Safari → 下方 □↑ 分享 → 「加入主畫面」');
+        bar.style.display = 'none';
+      };
+    }
+  }
+  // 自動恢復登入狀態
+  const savedUser = sessionStorage.getItem('current_user');
+  if (savedUser && MEMBERS[savedUser] && window.SECRETS) {
+    currentUser = savedUser;
+    updateAuthUI();
+  }
+
+  startCountdown();
+  loadWeather();
+  renderMembers();
+  renderItinerary();
+  renderMap();
+  wishes = (await storeGet('wishes_609')) || [];
+  renderWishes();
+  renderLogs();
+  renderChecklist();
+
+  // 若 session 已有 token（上次已啟用），自動恢復並載相簿
+  const savedTok = sessionStorage.getItem('gh_tok');
+  if (savedTok) {
+    GITHUB.token = savedTok;
+    await _loadAlbumFromGitHub();
+  } else {
+    // 無 token，只顯示空相簿佔位
+    renderAlbum('2025');
+    renderAlbum('2027');
+  }
+}
+
+async function _loadAlbumFromGitHub() {
+  showToast('載入雲端相簿... ☁️');
+  const [p25, p27] = await Promise.all([
+    githubLoadPhotos('2025'),
+    githubLoadPhotos('2027')
+  ]);
+  photos['2025'] = p25;
+  photos['2027'] = p27;
+  renderAlbum('2025');
+  renderAlbum('2027');
+}
+
+// ── CHECKLIST ──
+const CHECKLIST = [
+  { id:'passport', icon:'🛂', label:'護照效期確認', note:'出發日 2027/3/18 時護照效期要超過 6 個月' },
+  { id:'flight',   icon:'✈️', label:'訂機票', note:'去程 CI120（3/18）・回程 CI121（3/22）' },
+  { id:'car',      icon:'🚗', label:'租車', note:'ORIX 預約號碼 {{booking}}・店舖付款 ¥58,080' },
+  { id:'hotel',    icon:'🏨', label:'訂房', note:'名護 oasis house（3/18）・豐崎民宿（3/19–3/22）' },
+  { id:'license',  icon:'📄', label:'換駕照譯本', note:'要開車的人到監理站辦日文譯本，取車時帶駕照正本＋譯本＋護照' },
+  { id:'currency', icon:'💴', label:'外幣兌換', note:'準備日圓現金，部分小店（天婦羅、魚市場攤位）只收現金' },
+  { id:'transfer', icon:'🚌', label:'機場接送', note:'3/22 08:30 Klook 接送，{{addr_toyo}} 上車' },
+  { id:'food',     icon:'🍽', label:'餐廳訂位（建議 2027/2 中旬）', note:'ゆいなぐ 3/18 19:30・燒肉夢丸 3/19 18:30・美里うどぅん 3/20 13:20・Karakara 3/21 18:30（皆 5 人）' },
+  { id:'shuri',    icon:'🏯', label:'預約首里城正殿', note:'正殿已重新開放，改為事前預約制，大人 1,000 日圓。建議預約 3/20 上午時段' },
+  { id:'holiday',  icon:'🎌', label:'日本三連休', note:'3/20（六）～3/22（一）是日本連假（3/21 春分之日、3/22 振替休日），景點、停車場、機場人多，時間抓寬一點' },
+];
+
+const CL_KEY = 'checklist_609';
+const CL_GH_PATH = 'data/checklist.json';
+let _clSha = null;  // 緩存 SHA，避免每次 save 都重新 fetch
+
+async function clGhLoad() {
+  if (!getToken()) return null;
+  try {
+    const res = await fetch(
+      `https://api.github.com/repos/${GITHUB.owner}/${GITHUB.repo}/contents/${CL_GH_PATH}`,
+      { headers:{ 'Authorization':`token ${getToken()}`, 'Accept':'application/vnd.github.v3+json' }, cache:'no-store' }
+    );
+    if (!res.ok) return null;
+    const d = await res.json();
+    _clSha = d.sha;
+    const raw = base64ToUtf8(d.content).trim();
+    return { data: raw ? JSON.parse(raw) : {}, sha: d.sha };
+  } catch { return null; }
+}
+
+async function clGhSave(data) {
+  if (!getToken()) return;
+  const content = utf8ToBase64(JSON.stringify(data));
+  const body = JSON.stringify({
+    message: '✅ 更新行前 Checklist',
+    content, branch: GITHUB.branch,
+    ...(_clSha ? { sha: _clSha } : {})
+  });
+  try {
+    const res = await fetch(
+      `https://api.github.com/repos/${GITHUB.owner}/${GITHUB.repo}/contents/${CL_GH_PATH}`,
+      { method:'PUT', headers:{
+          'Authorization':`token ${getToken()}`,
+          'Content-Type':'application/json',
+          'Accept':'application/vnd.github.v3+json',
+        }, body }
+    );
+    if (res.ok) {
+      const d = await res.json();
+      _clSha = d.content?.sha || _clSha;  // 更新緩存 SHA
+    } else {
+      // SHA 衝突時重新抓
+      const gh = await clGhLoad();
+      if (gh) await clGhSave(data);
+    }
+  } catch(e) { console.warn('CL sync fail:', e); }
+}
+
+async function clLoad() {
+  // 本機優先讀取（快）
+  const local = (await storeGet(CL_KEY)) || {};
+  if (!getToken()) return local;
+
+  // 有 token 時從 GitHub 讀，取兩者合併（GitHub 為主，保留本機多出的）
+  const gh = await clGhLoad();
+  if (!gh) return local;
+
+  // 合併：以 GitHub 資料為主
+  const merged = { ...local, ...gh.data };
+  // 每個 item 也做 key 合併
+  for (const id of Object.keys(gh.data)) {
+    merged[id] = { ...(local[id]||{}), ...(gh.data[id]||{}) };
+  }
+  await storeSet(CL_KEY, merged);
+  return merged;
+}
+
+async function clSave(data) {
+  // 1. 存本機（即時）
+  await storeSet(CL_KEY, data);
+  // 2. 有 token 才推 GitHub（背景執行，不阻塞 UI）
+  if (getToken()) clGhSave(data);
+}
+
+async function renderChecklist() {
+  const itemEl = document.getElementById('cl-items');
+  if (!itemEl) return;
+  ['cl-bar','cl-label','cl-overall'].forEach(id => { const e = document.getElementById(id); if (e) e.style.display = 'none'; });
+  const wrap = document.querySelector('.checklist-progress-bar-wrap'); if (wrap) wrap.style.display = 'none';
+  itemEl.innerHTML = CHECKLIST.map(item => `
+    <div class="checklist-item">
+      <div class="checklist-item-icon">${item.icon}</div>
+      <div class="checklist-item-body">
+        <div class="checklist-item-label">${item.label}</div>
+        ${item.note ? `<div style="font-size:0.78rem;color:var(--text-muted);margin-top:0.2rem;line-height:1.5">${item.note}</div>` : ''}
+      </div>
+    </div>`).join('');
+}
+
+// ── TRIP MAP ──
+const DAY_COLORS = { 1:'#006064', 2:'#0B6E9A', 3:'#4A148C', 4:'#BF360C' };
+const DAY_LABELS = { 1:'Day 1 北部', 2:'Day 2 南下中部', 3:'Day 3 那霸市區', 4:'Day 4 南部' };
+
+// 每天的路線順序（景點 name 的順序）
+const DAY_ROUTES = {
+  1: ['古宇利蝦蝦飯','古宇利海洋塔','道の駅 許田'],
+  2: ['海中展望塔','萬座毛','普天滿宮','豐崎民宿'],
+  3: ['識名園','首里城','西來院（達磨寺）','波上宮'],
+  4: ['齋場御嶽','奥武島天婦羅','糸満お魚センター','舊海軍司令部壕','DMM かりゆし水族館','豐崎民宿'],
+};
+
+let tripmapObj = null;
+let tripmapMarkers = [];
+let tripmapLines = [];
+let currentDayFilter = 0;
+
+function initTripMap() {
+  if (tripmapObj) return;
+  tripmapObj = L.map('tripmap-container').setView([26.35, 127.78], 10);
+  L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+    attribution: '© OpenStreetMap contributors', maxZoom: 18,
+  }).addTo(tripmapObj);
+  renderTripMapMarkers(0);
+  renderRouteInfo(0);
+}
+
+function createMarkerIcon(emoji, color, size=36) {
+  return L.divIcon({
+    html: `<div style="
+      background:${color};color:#fff;border-radius:50%;
+      width:${size}px;height:${size}px;display:flex;align-items:center;
+      justify-content:center;font-size:${size*0.5}px;
+      border:3px solid #fff;box-shadow:0 2px 8px rgba(0,0,0,0.3);
+      line-height:1;
+    ">${emoji}</div>`,
+    iconSize: [size, size], iconAnchor: [size/2, size/2],
+    className: '',
+  });
+}
+
+function renderTripMapMarkers(dayFilter) {
+  tripmapMarkers.forEach(m => m.remove());
+  tripmapLines.forEach(l => l.remove());
+  tripmapMarkers = []; tripmapLines = [];
+
+  const days = dayFilter === 0 ? [1,2,3,4] : [dayFilter];
+
+  days.forEach(day => {
+    const color = DAY_COLORS[day];
+    const route = DAY_ROUTES[day] || [];
+    const routeSpots = route.map(name => SPOTS.find(s => s.name === name)).filter(Boolean);
+
+    // 畫路線
+    if (routeSpots.length > 1) {
+      const latlngs = routeSpots.map(s => [s.lat, s.lng]);
+      const line = L.polyline(latlngs, {
+        color, weight: 3, opacity: 0.75,
+        dashArray: day === 2 ? null : '8,4',
+      }).addTo(tripmapObj);
+      tripmapLines.push(line);
+    }
+
+    // 畫景點標記
+    routeSpots.forEach((spot, idx) => {
+      const icon = createMarkerIcon(spot.emoji || '📍', color);
+      const marker = L.marker([spot.lat, spot.lng], { icon }).addTo(tripmapObj);
+      marker.bindPopup(`
+        <div style="font-family:sans-serif;min-width:160px">
+          <div style="font-size:1rem;font-weight:800;margin-bottom:0.3rem">${spot.emoji} ${spot.name}</div>
+          <div style="font-size:0.75rem;color:#666;margin-bottom:0.4rem">📍 ${spot.area}</div>
+          <div style="display:inline-block;background:${color};color:#fff;font-size:0.68rem;font-weight:700;padding:0.1rem 0.5rem;border-radius:20px;margin-bottom:0.5rem">${DAY_LABELS[day]} 第${idx+1}站</div>
+          ${spot.tel ? `<div style="font-size:0.72rem;margin-top:0.35rem;padding:0.3rem 0.5rem;background:#f5f5f5;border-radius:6px"><b>📞 導航用電話</b><br><span style="font-family:monospace;letter-spacing:0.05em">${spot.tel}</span></div>` : ''}
+          ${spot.mapcode ? `<div style="font-size:0.72rem;margin-top:0.35rem;padding:0.3rem 0.5rem;background:#f5f5f5;border-radius:6px"><b>Mapcode</b><br><span style="font-family:monospace;letter-spacing:0.05em">${spot.mapcode}</span></div>` : ''}
+          <div style="margin-top:0.5rem"><a href="${spot.maps}" target="_blank" style="font-size:0.75rem;color:#1A6BAA;text-decoration:none">🗺 Google Maps →</a></div>
+        </div>
+      `);
+      tripmapMarkers.push(marker);
+    });
+  });
+
+  // 自動縮放
+  if (tripmapMarkers.length > 0) {
+    const group = L.featureGroup(tripmapMarkers);
+    tripmapObj.fitBounds(group.getBounds().pad(0.15));
+  }
+}
+
+function renderRouteInfo(dayFilter) {
+  const el = document.getElementById('tripmap-route-info');
+  if (!el) return;
+  const days = dayFilter === 0 ? [1,2,3,4] : [dayFilter];
+  el.innerHTML = days.map(day => {
+    const color = DAY_COLORS[day];
+    const route = DAY_ROUTES[day] || [];
+    const chips = route.map((name, i) => {
+      const spot = SPOTS.find(s => s.name === name);
+      const emoji = spot?.emoji || '📍';
+      return `${i > 0 ? '<span class="route-arrow">→</span>' : ''}
+        <span class="route-stop-chip" style="background:${color}">${emoji} ${name}</span>`;
+    }).join('');
+    return `<div class="route-card" style="border-left-color:${color}">
+      <h4 style="color:${color}">${DAY_LABELS[day]}</h4>
+      <div class="route-stops">${chips}</div>
+    </div>`;
+  }).join('');
+}
+
+function locateMe() {
+  if (!tripmapObj) { showSection('tripmap'); setTimeout(locateMe, 500); return; }
+  if (!navigator.geolocation) { showToast('此裝置不支援 GPS 定位'); return; }
+  showToast('定位中... 📍');
+  navigator.geolocation.getCurrentPosition(
+    pos => {
+      const { latitude: lat, longitude: lng } = pos.coords;
+      if (window._locateMarker) window._locateMarker.remove();
+      window._locateMarker = L.circleMarker([lat, lng], {
+        radius: 10, fillColor: '#E8603A', color: '#fff',
+        weight: 3, opacity: 1, fillOpacity: 0.9
+      }).addTo(tripmapObj).bindPopup('📍 你在這裡').openPopup();
+      tripmapObj.setView([lat, lng], 14);
+      showToast('定位成功！');
+    },
+    err => { showToast('定位失敗：' + err.message); },
+    { enableHighAccuracy: true, timeout: 10000 }
+  );
+}
+
+function filterTripMap(day) {
+  currentDayFilter = day;
+  document.querySelectorAll('.tripmap-day-btn').forEach(b => {
+    b.classList.toggle('active', Number(b.dataset.day) === day);
+  });
+  if (tripmapObj) {
+    renderTripMapMarkers(day);
+    renderRouteInfo(day);
+  }
+}
+
+// ── COUNTDOWN ──
+function startCountdown() {
+  const target = new Date('2027-03-18T08:00:00+08:00');
+  function tick() {
+    const now = new Date();
+    const diff = target - now;
+    if (diff <= 0) {
+      document.getElementById('cd-days').textContent = '0';
+      document.getElementById('cd-hours').textContent = '0';
+      document.getElementById('cd-mins').textContent = '0';
+      document.getElementById('cd-secs').textContent = '起飛！';
+      return;
+    }
+    const d = Math.floor(diff / 86400000);
+    const h = Math.floor((diff % 86400000) / 3600000);
+    const m = Math.floor((diff % 3600000) / 60000);
+    const s = Math.floor((diff % 60000) / 1000);
+    document.getElementById('cd-days').textContent = d;
+    document.getElementById('cd-hours').textContent = String(h).padStart(2,'0');
+    document.getElementById('cd-mins').textContent = String(m).padStart(2,'0');
+    document.getElementById('cd-secs').textContent = String(s).padStart(2,'0');
+    const fd = document.getElementById('future-days');
+    if (fd) fd.textContent = d;
+  }
+  tick(); setInterval(tick, 1000);
+}
+
+// ── MEMBERS ──
+function renderMembers() {
+  const row = document.getElementById('members-row');
+  row.innerHTML = Object.entries(MEMBERS).map(([acc, m]) =>
+    `<div class="member-chip">
+      <div class="avatar" style="background:${m.color};overflow:hidden;padding:0"><img src="${m.avatar}" alt="${m.name}" style="width:100%;height:100%;object-fit:cover;border-radius:50%"></div>
+      <span>${m.name}</span>
+    </div>`
+  ).join('');
+}
+
+// ── NAV ──
+function showSection(id) {
+  document.querySelectorAll('section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('nav button[data-nav]').forEach(b => b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  // 頂部 nav
+  const btn = document.querySelector(`nav button[data-nav="${id}"]`);
+  if (btn) btn.classList.add('active');
+  // 底部 tab bar
+  document.querySelectorAll('.tab-btn[data-tabnav]').forEach(b => b.classList.remove('active'));
+  const tabBtn = document.querySelector(`.tab-btn[data-tabnav="${id}"]`);
+  if (tabBtn) tabBtn.classList.add('active');
+  if (id === 'logs') renderLogs();
+  if (id === 'tripmap') { setTimeout(initTripMap, 50); }
+  window.scrollTo(0, 0);
+}
+function openMoreMenu() {
+  const m = document.getElementById('more-menu');
+  m.style.display = m.style.display === 'block' ? 'none' : 'block';
+}
+function closeMoreMenu() {
+  document.getElementById('more-menu').style.display = 'none';
+}
+document.addEventListener('click', e => {
+  const menu = document.getElementById('more-menu');
+  const btn = document.getElementById('more-tab-btn');
+  if (menu && !menu.contains(e.target) && btn && !btn.contains(e.target)) {
+    menu.style.display = 'none';
+  }
+});
+
+// ── AUTH ──
+function openAuth() {
+  if (currentUser) return;
+  document.getElementById('auth-user').value = '';
+  document.getElementById('auth-pass').value = '';
+  document.getElementById('auth-err').textContent = '';
+  document.getElementById('auth-overlay').classList.add('open');
+}
+function closeAuth() {
+  document.getElementById('auth-overlay').classList.remove('open');
+  document.getElementById('auth-user').value = '';
+  document.getElementById('auth-pass').value = '';
+  document.getElementById('auth-err').textContent = '';
+}
+async function doLogin() {
+  const u = document.getElementById('auth-user').value.trim();
+  const p = document.getElementById('auth-pass').value;
+  const errEl = document.getElementById('auth-err');
+  if (!MEMBERS[u]) { errEl.textContent = '帳號或密碼錯誤'; return; }
+  errEl.textContent = '驗證中…';
+  const sec = await unlockSecrets(u, p);
+  if (!sec) { errEl.textContent = '帳號或密碼錯誤'; return; }
+  window.SECRETS = sec;
+  try { sessionStorage.setItem('sec609', JSON.stringify(sec)); } catch (e) {}
+  currentUser = u;
+  sessionStorage.setItem('current_user', u);
+  closeAuth();
+  updateAuthUI();
+  applySecrets();
+  renderItinerary(); renderMap(); renderChecklist();
+  renderAlbum('2025');
+  renderAlbum('2027');
+  appendLog('login', { name: MEMBERS[u].name, action: 'login' });
+  showToast(`歡迎回來，${MEMBERS[u].name} ${MEMBERS[u].emoji}`);
+  activateCloud();
+}
+function doLogout() {
+  const name = currentUser ? MEMBERS[currentUser].name : null;
+  if (name) appendLog('login', { name, action: 'logout' });
+  currentUser = null;
+  GITHUB.token = null;
+  sessionStorage.removeItem('gh_tok');
+  sessionStorage.removeItem('current_user');
+  sessionStorage.removeItem('sec609');
+  window.SECRETS = null;
+  applySecrets();
+  renderItinerary(); renderMap(); renderChecklist();
+  const cnw = document.getElementById('cloud-nav-wrap');
+  if (cnw) cnw.style.display = 'none';
+  updateAuthUI();
+  renderAlbum('2025');
+  renderAlbum('2027');
+  showToast('已登出');
+}
+function confirmLogout() {
+  if (confirm(`確定要登出 ${MEMBERS[currentUser]?.name || ''} 嗎？`)) doLogout();
+}
+function updateAuthUI() {
+  const wrap = document.getElementById('nav-auth');
+  const editWrap = document.getElementById('edit-toggle-wrap');
+  if (currentUser) {
+    const m = MEMBERS[currentUser];
+    wrap.innerHTML = `<span class="user-pill" onclick="confirmLogout()" title="點擊登出">
+      <div class="avatar" style="background:${m.color};width:22px;height:22px;overflow:hidden;padding:0"><img src="${m.avatar}" alt="${m.name}" style="width:100%;height:100%;object-fit:cover;border-radius:50%"></div>
+      ${m.name} ▾
+    </span>`;
+    // 更新 more 選單
+    const moreLogin = document.getElementById('more-login-btn');
+    const moreCloud = document.getElementById('more-cloud-btn');
+    if (moreLogin) moreLogin.textContent = `🔐 ${m.name} (登出)`;
+    if (moreLogin) moreLogin.onclick = () => { confirmLogout(); closeMoreMenu(); };
+    if (moreCloud) moreCloud.style.display = 'block';
+    // 顯示 nav 雲端按鈕
+    const cnw = document.getElementById('cloud-nav-wrap');
+    const cnb = document.getElementById('cloud-nav-btn');
+    if (cnw) cnw.style.display = 'block';
+    if (cnb) {
+      if (getToken()) { cnb.textContent = '☁️ 已啟用'; cnb.disabled = true; cnb.style.background = 'var(--teal)'; }
+      else { cnb.textContent = '☁️ 啟用雲端'; cnb.disabled = false; cnb.style.background = 'var(--coral)'; }
+    }
+    editWrap.style.display = 'block';
+    document.getElementById('wish-input-row').style.display = 'flex';
+    document.getElementById('wish-login-hint').style.display = 'none';
+    document.getElementById('upload-zone-2025').style.display = 'block';
+    document.getElementById('upload-zone-2027').style.display = 'block';
+    document.getElementById('album-hint-2025').style.display = 'none';
+    document.getElementById('album-hint-2027').style.display = 'none';
+    const cloudBtnWrap = document.getElementById('cloud-btn-wrap');
+    if (cloudBtnWrap) {
+      cloudBtnWrap.style.display = 'block';
+      const alreadyOn = !!getToken();
+      const cb = document.getElementById('cloud-btn');
+      if (alreadyOn) { cb.textContent = '☁️ 雲端已啟用'; cb.disabled = true; cb.style.background = 'var(--teal)'; }
+      else { cb.textContent = '☁️ 啟用雲端相簿'; cb.disabled = false; cb.style.background = ''; }
+    }
+  } else {
+    wrap.innerHTML = `<button onclick="openAuth()" style="color:rgba(255,255,255,0.6);font-size:0.78rem;">登入</button>`;
+    editWrap.style.display = 'none';
+    editMode = false;
+    document.getElementById('wish-input-row').style.display = 'none';
+    document.getElementById('wish-login-hint').style.display = 'block';
+    document.getElementById('upload-zone-2025').style.display = 'none';
+    document.getElementById('upload-zone-2027').style.display = 'none';
+    document.getElementById('album-hint-2025').style.display = 'block';
+    document.getElementById('album-hint-2027').style.display = 'block';
+    document.querySelectorAll('.edit-area').forEach(e => e.classList.remove('open'));
+    const cbw = document.getElementById('cloud-btn-wrap');
+    if (cbw) cbw.style.display = 'none';
+  }
+}
+
+// ── ITINERARY ──
+function renderItinerary() {
+  const el = document.getElementById('itinerary-container');
+  const BANNER = {1:'img/kouri.jpg',2:'img/hero2.jpg',3:'img/shuri.jpg',4:'img/aqua.jpg',5:'img/hero.jpg'};
+  if (!window._itDay) window._itDay = 1;
+  el.innerHTML = `<div class="day-tabs">${ITINERARY.map(d => `<button class="${d.day===window._itDay?'active':''}" onclick="window._itDay=${d.day};renderItinerary()">DAY 0${d.day} · ${d.date}</button>`).join('')}</div>` + ITINERARY.map(day => `
+    <div class="day-block ${day.day===window._itDay?'':'hidden'}">
+      <img class="day-banner" src="${BANNER[day.day]}" alt="Day ${day.day}" loading="lazy">
+      <div class="day-card">
+      <div class="day-header" style="background:${day.color}">
+        <div>
+          <h3>Day ${day.day}　${day.date}</h3>
+          <div class="day-sub">${day.theme}</div>
+        </div>
+      </div>
+      <div class="day-body">
+        ${day.items.map((item, i) => `
+          <div class="itinerary-row">
+            <div class="it-time">${item.time}</div>
+            <div class="it-content">
+              <h4>${item.title}</h4>
+              ${item.note ? `<p>${item.note.replace(/\n/g,'<br>')}</p>` : ''}
+            </div>
+          </div>
+        `).join('')}
+        <div class="edit-area" id="edit-day-${day.day}">
+          <div class="form-group">
+            <label>新增備注 / 修改資訊（Day ${day.day}）</label>
+            <textarea id="note-day-${day.day}" rows="3" placeholder="輸入補充資訊、提醒事項..."></textarea>
+          </div>
+          <div id="saved-note-${day.day}" style="margin-bottom:0.75rem;font-size:0.82rem;color:var(--teal)"></div>
+          <button class="btn btn-primary btn-sm" onclick="saveNote(${day.day})">儲存</button>
+        </div>
+      </div>
+      </div>
+    </div>
+  `).join('');
+  loadNotes();
+}
+
+function toggleEditMode() {
+  if (!currentUser) return;
+  editMode = !editMode;
+  document.querySelectorAll('.edit-area').forEach(e => {
+    e.classList.toggle('open', editMode);
+  });
+  const btn = document.querySelector('#edit-toggle-wrap button');
+  btn.textContent = editMode ? '✅ 儲存完畢' : '✏️ 編輯模式';
+}
+
+async function saveNote(dayNum) {
+  if (!currentUser) return;
+  const val = document.getElementById(`note-day-${dayNum}`).value.trim();
+  const key = `note_day_${dayNum}`;
+  const obj = { text: val, author: MEMBERS[currentUser].name, time: new Date().toLocaleString('zh-TW') };
+  await storeSet(key, obj);
+  showSavedNote(dayNum, obj);
+  appendLog('edit', {
+    name: MEMBERS[currentUser].name,
+    day: dayNum,
+    preview: val.substring(0, 30) + (val.length > 30 ? '...' : '')
+  });
+  showToast('備注已儲存！');
+}
+
+async function loadNotes() {
+  for (let d = 1; d <= 5; d++) {
+    const saved = await storeGet(`note_day_${d}`);
+    if (saved) {
+      document.getElementById(`note-day-${d}`).value = saved.text;
+      showSavedNote(d, saved);
+    }
+  }
+}
+
+function showSavedNote(dayNum, obj) {
+  const el = document.getElementById(`saved-note-${dayNum}`);
+  if (el && obj.text) el.innerHTML = `📌 ${obj.author}（${obj.time}）：${obj.text}`;
+}
+
+// ── MAP ──
+function renderMap() {
+  const grid = document.getElementById('map-grid');
+  grid.innerHTML = SPOTS.map(s => `
+    <div class="map-card">
+      <div class="map-img" data-spot="${s.name}">${s.emoji}</div>
+      <div class="map-body">
+        <div class="flex items-center gap-1" style="margin-bottom:0.4rem;">
+          <h4>${s.name}</h4>
+          <span class="badge ${DAY_BADGE[s.day]}" style="flex-shrink:0">Day ${s.day}</span>
+        </div>
+        <p style="font-size:0.72rem;color:var(--ocean);font-weight:600;margin-bottom:0.25rem;">📍 ${s.area}</p>
+        <p>${s.note}</p>
+        ${s.tel ? `<div style="font-size:0.72rem;margin-top:0.4rem;padding:0.3rem 0.6rem;background:var(--sand);border-radius:6px;font-family:monospace;letter-spacing:0.05em;color:var(--teal)"><span style="font-weight:700">📞 導航用電話:</span> ${s.tel}</div>` : ''}
+        ${s.mapcode ? `<div style="font-size:0.72rem;margin-top:0.4rem;padding:0.3rem 0.6rem;background:var(--sand);border-radius:6px;font-family:monospace;letter-spacing:0.05em;color:var(--teal)"><span style="font-weight:700">Mapcode:</span> ${s.mapcode}</div>` : ''}
+        <a class="map-link" href="${s.maps}" target="_blank">🗺 Google Maps →</a>
+      </div>
+    </div>
+  `).join('');
+  loadSpotImages();
+}
+
+// ── 景點圖片：自動從維基百科（日文）抓代表圖 ──
+const SPOT_WIKI = {
+  '古宇利蝦蝦飯': ['古宇利大橋','古宇利島'],
+  '古宇利海洋塔': ['古宇利オーシャンタワー','古宇利島'],
+  '道の駅 許田': ['道の駅許田'],
+  '海中展望塔': ['ブセナ海中公園','部瀬名岬'],
+  '萬座毛': ['万座毛'],
+  '普天滿宮': ['普天満宮'],
+  '舊海軍司令部壕': ['旧海軍司令部壕'],
+  '瀨長島 Umikaji Terrace': ['瀬長島'],
+  '識名園': ['識名園'],
+  '首里城': ['首里城'],
+  '西來院（達磨寺）': ['西来院','達磨寺 (那覇市)'],
+  '孔子廟（至聖廟）': ['久米至聖廟','至聖廟 (那覇市)'],
+  '福州園': ['福州園'],
+  '波上宮': ['波上宮'],
+  '糸満お魚センター': ['道の駅いとまん','糸満漁港'],
+  '奥武島天婦羅': ['奥武島 (南城市)'],
+  '齋場御嶽': ['斎場御嶽'],
+  'DMM かりゆし水族館': ['DMMかりゆし水族館','イーアス沖縄豊崎'],
+};
+const SPOT_LOCAL = { '首里城':'img/shuri.jpg' };
+// 指定用 2025 相簿照片（優先於維基）
+const SPOT_FIXED = { '古宇利蝦蝦飯':'img/spots/kouri-shrimp.jpg', '心型岩':'img/spots/heart-rock.jpg', '西來院（達磨寺）':'img/spots/sairaiin.jpg', '奥武島天婦羅':'img/spots/ou-tempura.jpg', '古宇利海洋塔':'https://www.wendyjourney.com/wp-content/uploads/2024/10/E1000318000000690-1.jpg' };
+const SPOT_CREDIT = { '心型岩': ['使用者提供', ''], '西來院（達磨寺）': ['使用者提供', ''], '奥武島天婦羅': ['使用者提供', ''], '古宇利海洋塔': ['圖片：Wendy Journey', 'https://www.wendyjourney.com/'] };
+async function fetchT(u, ms = 5000) {
+  const c = new AbortController(); const t = setTimeout(() => c.abort(), ms);
+  try { return await fetch(u, { signal: c.signal }); } finally { clearTimeout(t); }
+}
+async function wikiThumb(titles) {
+  for (const t of titles) {
+    try {
+      const r = await fetchT('https://ja.wikipedia.org/api/rest_v1/page/summary/' + encodeURIComponent(t.replace(/ /g,'_')));
+      if (!r.ok) continue;
+      const d = await r.json();
+      const src = (d.originalimage && d.originalimage.source) || (d.thumbnail && d.thumbnail.source);
+      if (src) {
+        return { src: (d.thumbnail && d.thumbnail.source) || src, alt: src, page: d.content_urls && d.content_urls.desktop ? d.content_urls.desktop.page : '' };
+      }
+    } catch (e) {}
+  }
+  // 找不到條目時，改用維基搜尋第一筆有圖片的結果
+  try {
+    const q = titles[0] + ' 沖縄';
+    const u = 'https://ja.wikipedia.org/w/api.php?action=query&format=json&origin=*&generator=search&gsrlimit=3&prop=pageimages|info&inprop=url&piprop=thumbnail&pithumbsize=640&gsrsearch=' + encodeURIComponent(q);
+    const r = await fetchT(u);
+    if (r.ok) {
+      const d = await r.json();
+      const pages = Object.values((d.query && d.query.pages) || {}).sort((a, b) => a.index - b.index);
+      const hit = pages.find(p => p.thumbnail && p.thumbnail.source);
+      if (hit) return { src: hit.thumbnail.source, page: hit.fullurl || '' };
+    }
+  } catch (e) {}
+  return null;
+}
+async function loadSpotImages() {
+  let cache = {};
+  try { cache = JSON.parse(localStorage.getItem('spotImgCache_v4') || '{}'); } catch (e) {}
+  const boxes = document.querySelectorAll('.map-img[data-spot]');
+  console.log('[景點圖片] 開始載入', boxes.length, '個景點');
+  await Promise.all([...boxes].map(async box => {
+    const name = box.dataset.spot;
+    if (!SPOT_WIKI[name] && !SPOT_FIXED[name]) return;
+    let info = SPOT_FIXED[name] ? { src: SPOT_FIXED[name], page: (SPOT_CREDIT[name]||[])[1] || '', local: true, credit: (SPOT_CREDIT[name]||[])[0] } : cache[name];
+    if (!info) {
+      info = await wikiThumb(SPOT_WIKI[name]);
+      if (info) { cache[name] = info; try { localStorage.setItem('spotImgCache_v4', JSON.stringify(cache)); } catch (e) {} }
+    }
+    if (!info && SPOT_LOCAL[name]) info = { src: SPOT_LOCAL[name], page: '', local: true };
+    if (!info) { console.warn('[景點圖片] 找不到：', name); return; }
+    const img = new Image();
+    img.alt = name;
+    img.style.cssText = 'width:100%;height:100%;object-fit:cover;display:block';
+    img.onload = () => {
+      box.textContent = '';
+      box.style.position = 'relative'; box.style.padding = '0';
+      box.appendChild(img);
+      const cr = document.createElement('a');
+      cr.href = info.page || 'https://ja.wikipedia.org/'; cr.target = '_blank'; cr.rel = 'noopener';
+      cr.textContent = info.credit || (info.local ? '609 2025 相簿' : '圖片：Wikipedia');
+      cr.style.cssText = 'position:absolute;right:6px;bottom:5px;font-size:10px;color:#fff;background:rgba(0,0,0,.45);padding:1px 6px;border-radius:8px;text-decoration:none';
+      box.appendChild(cr);
+    };
+    img.onerror = () => { if (info.alt && img.src !== info.alt) img.src = info.alt; };
+    img.referrerPolicy = 'no-referrer';
+    img.src = info.src;
+  }));
+}
+
+// ── WISHES ──
+const COINS = ['🪙','💫','🌊','🌸','🍺','🦑','🥩','🎸','📷','✨'];
+// 許願池圖片暫存
+let wishImgData = null;
+let wishLinkData = null;
+
+function isURL(str) {
+  return /^https?:\/\//i.test(str.trim());
+}
+
+async function fetchLinkPreview(url) {
+  try {
+    // 用 allorigins proxy 繞過 CORS
+    const proxy = `https://api.allorigins.win/get?url=${encodeURIComponent(url)}`;
+    const res = await fetch(proxy, { signal: AbortSignal.timeout(5000) });
+    const data = await res.json();
+    const parser = new DOMParser();
+    const doc = parser.parseFromString(data.contents, 'text/html');
+    const title = doc.querySelector('meta[property="og:title"]')?.content
+      || doc.querySelector('title')?.textContent || url;
+    const img = doc.querySelector('meta[property="og:image"]')?.content || '';
+    return { title: title.trim().substring(0, 80), img, url };
+  } catch { return { title: url, img: '', url }; }
+}
+
+async function onWishTextInput() {
+  const txt = document.getElementById('wish-text').value.trim();
+  const previewBox = document.getElementById('wish-link-preview');
+  if (isURL(txt)) {
+    previewBox.style.display = 'flex';
+    document.getElementById('wish-preview-title').textContent = '載入預覽中...';
+    document.getElementById('wish-preview-url').textContent = txt;
+    document.getElementById('wish-preview-img').src = '';
+    const data = await fetchLinkPreview(txt);
+    wishLinkData = data;
+    document.getElementById('wish-preview-title').textContent = data.title;
+    document.getElementById('wish-preview-url').textContent = data.url;
+    if (data.img) document.getElementById('wish-preview-img').src = data.img;
+  } else {
+    previewBox.style.display = 'none';
+    wishLinkData = null;
+  }
+}
+
+function handleWishImage(e) {
+  const file = e.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = ev => {
+    wishImgData = ev.target.result;
+    document.getElementById('wish-img-preview').src = wishImgData;
+    document.getElementById('wish-img-preview-wrap').style.display = 'block';
+    document.getElementById('wish-img-name').textContent = file.name;
+    document.getElementById('wish-img-clear').style.display = 'inline';
+  };
+  reader.readAsDataURL(file);
+}
+
+function clearWishImage() {
+  wishImgData = null;
+  document.getElementById('wish-img-input').value = '';
+  document.getElementById('wish-img-preview-wrap').style.display = 'none';
+  document.getElementById('wish-img-name').textContent = '';
+  document.getElementById('wish-img-clear').style.display = 'none';
+}
+
+async function uploadWishImage(dataUrl) {
+  if (!getToken()) return dataUrl; // fallback: 存 base64（本機）
+  try {
+    const base64 = dataUrl.split(',')[1];
+    const filename = `wish_${Date.now()}.jpg`;
+    const path = `wishes/${filename}`;
+    const body = JSON.stringify({
+      message: '🪙 許願池圖片',
+      content: base64,
+      branch: GITHUB.branch,
+    });
+    const res = await fetch(
+      `https://api.github.com/repos/${GITHUB.owner}/${GITHUB.repo}/contents/${path}`,
+      { method: 'PUT', headers: {
+          'Authorization': `token ${getToken()}`,
+          'Content-Type': 'application/json',
+          'Accept': 'application/vnd.github.v3+json',
+        }, body }
+    );
+    const d = await res.json();
+    if (res.ok) return d.content.download_url;
+  } catch {}
+  return dataUrl;
+}
+
+async function addWish() {
+  if (!currentUser) { openAuth(); return; }
+  const txt = document.getElementById('wish-text').value.trim();
+  if (!txt && !wishImgData) { showToast('請輸入願望或上傳圖片'); return; }
+
+  let imgUrl = null;
+  if (wishImgData) {
+    showToast('上傳圖片中...');
+    imgUrl = await uploadWishImage(wishImgData);
+  }
+
+  const wish = {
+    id: Date.now(),
+    text: txt,
+    author: MEMBERS[currentUser].name,
+    color: MEMBERS[currentUser].color,
+    coin: COINS[Math.floor(Math.random() * COINS.length)],
+    time: new Date().toLocaleDateString('zh-TW'),
+    img: imgUrl || null,
+    link: (isURL(txt) && wishLinkData) ? wishLinkData : null,
+  };
+  wishes.unshift(wish);
+  await storeSet('wishes_609', wishes);
+  document.getElementById('wish-text').value = '';
+  document.getElementById('wish-link-preview').style.display = 'none';
+  clearWishImage();
+  wishLinkData = null;
+  renderWishes();
+  showToast('願望投入！🪙');
+}
+
+async function deleteWish(id) {
+  if (!currentUser) return;
+  const w = wishes.find(x => x.id === id);
+  if (w && w.author !== currentUser) { showToast('只能刪除自己的願望'); return; }
+  wishes = wishes.filter(x => x.id !== id);
+  await storeSet('wishes_609', wishes);
+  renderWishes();
+}
+
+function renderWishes() {
+  const pool = document.getElementById('wish-pool');
+  if (!wishes.length) {
+    pool.innerHTML = `<p class="text-muted text-sm" style="text-align:center;padding:2rem 0;grid-column:1/-1">許願池空空的，快來投入你的願望！</p>`;
+    return;
+  }
+  pool.innerHTML = wishes.map(w => {
+    const canDel = currentUser && w.author === MEMBERS[currentUser]?.name;
+    // 圖片區塊
+    const imgHtml = w.img
+      ? `<img class="wish-img" src="${w.img}" alt="圖片" onclick="openLightboxUrl('${w.img}')" />`
+      : '';
+    // 連結預覽卡片
+    const linkHtml = w.link
+      ? `<a class="wish-link-card" href="${w.link.url}" target="_blank" rel="noopener">
+          ${w.link.img ? `<img class="wish-link-thumb" src="${w.link.img}" alt="" onerror="this.style.display='none'" />` : '<div class="wish-link-thumb" style="background:var(--ocean-light);display:flex;align-items:center;justify-content:center;font-size:1.2rem">🔗</div>'}
+          <div class="wish-link-info">
+            <div class="wish-link-title">${w.link.title}</div>
+            <div class="wish-link-url">${w.link.url}</div>
+          </div>
+        </a>`
+      : '';
+    // 文字（若是純連結且有卡片，不重複顯示連結文字）
+    const textHtml = (w.text && !(w.link && isURL(w.text)))
+      ? `<p style="margin-bottom:0.3rem">${w.text}</p>` : '';
+
+    return `<div class="wish-bubble">
+      <span class="wish-coin">${w.coin}</span>
+      ${imgHtml}
+      ${linkHtml}
+      ${textHtml}
+      <div class="wish-meta">
+        <span class="wish-author" style="color:${w.color}">✦ ${w.author} · ${w.time}</span>
+        ${canDel ? `<button class="wish-del" onclick="deleteWish(${w.id})">✕</button>` : ''}
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function openLightboxUrl(src) {
+  document.getElementById('lightbox-img').src = src;
+  document.getElementById('lightbox').classList.add('open');
+}
+
+// ── ALBUM ──
+function switchAlbum(year) {
+  if (deleteMode.active) exitDeleteMode(deleteMode.year);
+  currentAlbum = year;
+  document.querySelectorAll('.album-tab').forEach((t,i) => t.classList.toggle('active', i === (year==='2025'?0:1)));
+  document.querySelectorAll('.album-year').forEach((y,i) => y.classList.toggle('active', i === (year==='2025'?0:1)));
+}
+
+async function handleUpload(e, year) {
+  if (!currentUser) { openAuth(); return; }
+  if (!getToken()) { showToast('請先點「☁️ 啟用雲端」再上傳'); return; }
+  const files = Array.from(e.target.files);
+  if (!files.length) return;
+  e.target.value = '';
+
+  let done = 0, skipped = 0, failed = 0;
+  showToast(`準備上傳 ${files.length} 張...`);
+
+  for (const f of files) {
+    try {
+      const base64 = await new Promise((res, rej) => {
+        const r = new FileReader();
+        r.onload = ev => res(ev.target.result.split(',')[1]);
+        r.onerror = rej;
+        r.readAsDataURL(f);
+      });
+      const result = await githubUploadPhoto(f.name, base64, year);
+      if (result.skip) {
+        skipped++;
+        showToast(`⏭ 跳過重複：${f.name}`);
+      } else {
+        const photo = {
+          id: result.path,
+          sha: null,
+          path: result.path,
+          filename: f.name,
+          src: result.url,
+          caption: f.name.replace(/^\d+_/,'').replace(/\.[^.]+$/,''),
+          author: MEMBERS[currentUser].name,
+          time: new Date().toLocaleDateString('zh-TW')
+        };
+        photos[year].unshift(photo);
+        done++;
+        renderAlbum(year);
+        showToast(`上傳中 ${done}/${files.length - skipped} 張... ☁️`);
+      }
+    } catch(err) {
+      failed++;
+      showToast(`❌ ${f.name} 失敗：${err.message.substring(0,30)}`);
+      await new Promise(r => setTimeout(r, 1000));
+    }
+    await new Promise(r => setTimeout(r, 300));
+  }
+
+  let msg = `完成！成功 ${done} 張`;
+  if (skipped) msg += ` / 跳過重複 ${skipped} 張`;
+  if (failed) msg += ` / 失敗 ${failed} 張`;
+  showToast(msg + ' 📷');
+
+  // 重新從 GitHub 載入確保 sha 正確（刪除用）
+  if (done > 0) {
+    appendLog('photo', { name: MEMBERS[currentUser].name, action: 'upload', count: done, album: year });
+    const fresh = await githubLoadPhotos(year);
+    photos[year] = fresh;
+    renderAlbum(year);
+  }
+}
+
+let deleteMode = { active: false, year: null, selected: new Set() };
+
+function renderAlbum(year) {
+  const grid = document.getElementById(`grid-${year}`);
+  const empty = document.getElementById(`empty-${year}`);
+  const futureBanner = document.getElementById('future-banner-2027');
+  if (!photos[year] || !photos[year].length) {
+    grid.innerHTML = '';
+    if (empty) empty.style.display = 'block';
+    if (futureBanner && year === '2027') futureBanner.style.display = 'block';
+    renderAlbumToolbar(year);
+    return;
+  }
+  if (empty) empty.style.display = 'none';
+  if (futureBanner && year === '2027') futureBanner.style.display = 'none';
+  const inDelMode = deleteMode.active && deleteMode.year === year;
+  grid.innerHTML = photos[year].map(p => {
+    const isSel = deleteMode.selected.has(String(p.id));
+    const wrapClass = `photo-cell-wrap${inDelMode ? ' delete-mode' : ''}${isSel ? ' selected-del' : ''}`;
+    const onclick = inDelMode
+      ? `toggleSelectDel('${p.id}','${year}')`
+      : `openLightbox('${p.id}','${year}')`;
+    return `<div class="${wrapClass}" onclick="${onclick}">
+      <div class="photo-cell">
+        <img src="${p.src}" alt="${p.caption}" loading="lazy" style="width:100%;height:100%;object-fit:cover" />
+        <div class="caption-overlay">${p.caption}${p.author?' — '+p.author:''}</div>
+      </div>
+    </div>`;
+  }).join('');
+  renderAlbumToolbar(year);
+}
+
+function renderAlbumToolbar(year) {
+  const tb = document.getElementById(`album-toolbar-${year}`);
+  if (!tb) return;
+  const canDel = currentUser && getToken();
+  const inDelMode = deleteMode.active && deleteMode.year === year;
+  const selCount = deleteMode.selected.size;
+  const count = (photos[year] || []).length;
+  if (!canDel || count === 0) { tb.innerHTML = ''; return; }
+  if (!inDelMode) {
+    tb.innerHTML = `<button class="btn btn-sm btn-outline-danger" onclick="enterDeleteMode('${year}')">🗑 選擇刪除</button>
+      <span class="text-muted text-sm">共 ${count} 張</span>`;
+  } else {
+    tb.innerHTML = `<span class="delete-mode-hint">🗑 刪除模式：點選要刪除的照片</span>
+      <button class="btn btn-sm btn-danger" onclick="confirmDeleteSelected('${year}')" ${selCount===0?'disabled':''}>
+        刪除已選 ${selCount} 張
+      </button>
+      <button class="btn btn-sm btn-secondary" onclick="exitDeleteMode('${year}')">取消</button>`;
+  }
+}
+
+function enterDeleteMode(year) {
+  deleteMode = { active: true, year, selected: new Set() };
+  renderAlbum(year);
+}
+
+function exitDeleteMode(year) {
+  deleteMode = { active: false, year: null, selected: new Set() };
+  renderAlbum(year);
+}
+
+function toggleSelectDel(id, year) {
+  const sid = String(id);
+  if (deleteMode.selected.has(sid)) deleteMode.selected.delete(sid);
+  else deleteMode.selected.add(sid);
+  renderAlbum(year);
+}
+
+async function confirmDeleteSelected(year) {
+  const selIds = Array.from(deleteMode.selected);
+  if (!selIds.length) return;
+  if (!confirm(`確定刪除選取的 ${selIds.length} 張照片？此動作無法復原。`)) return;
+  showToast(`刪除中... 0/${selIds.length}`);
+  let done = 0, failed = 0;
+  for (const id of selIds) {
+    const photo = photos[year].find(p => String(p.id) === id);
+    if (!photo) continue;
+    try {
+      let sha = photo.sha;
+      if (!sha) {
+        const info = await fetch(
+          `https://api.github.com/repos/${GITHUB.owner}/${GITHUB.repo}/contents/${photo.path}`,
+          { headers: { 'Authorization': `token ${getToken()}`, 'Accept': 'application/vnd.github.v3+json' } }
+        );
+        const d = await info.json();
+        sha = d.sha;
+      }
+      await githubDeletePhoto(photo.path, sha);
+      photos[year] = photos[year].filter(p => String(p.id) !== id);
+      done++;
+      showToast(`刪除中... ${done}/${selIds.length}`);
+    } catch(e) {
+      failed++;
+      showToast(`❌ 刪除失敗：${e.message.substring(0,30)}`);
+    }
+    await new Promise(r => setTimeout(r, 300));
+  }
+  if (done > 0) appendLog('photo', { name: MEMBERS[currentUser].name, action: 'delete', count: done, album: year });
+  exitDeleteMode(year);
+  renderAlbum(year);
+  let msg = `已刪除 ${done} 張`;
+  if (failed) msg += `，${failed} 張失敗`;
+  showToast(msg + ' 🗑');
+}
+
+function openLightbox(id, year) {
+  const photo = photos[year].find(p => String(p.id) === String(id));
+  if (!photo) return;
+  document.getElementById('lightbox-img').src = photo.src;
+  document.getElementById('lightbox').classList.add('open');
+}
+function closeLightbox() { document.getElementById('lightbox').classList.remove('open'); }
+
+// ── TOAST ──
+let toastTimer;
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg; t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove('show'), 2500);
+}
+
+// ── KEYBOARD ──
+document.getElementById('wish-text').addEventListener('keydown', e => { if (e.key === 'Enter') addWish(); });
+document.getElementById('wish-text').addEventListener('input', () => { onWishTextInput(); });
+document.getElementById('auth-pass').addEventListener('keydown', e => { if (e.key === 'Enter') doLogin(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') { closeAuth(); closeLightbox(); } });
+
+init();
+</script>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+
+</script>
+</body>
+</html>

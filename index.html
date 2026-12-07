@@ -2264,7 +2264,7 @@ function updateAuthUI() {
 // ── ITINERARY ──
 function renderItinerary() {
   const el = document.getElementById('itinerary-container');
-  const BANNER = {1:'img/kouri.jpg',2:'img/hero2.jpg',3:'img/shuri.jpg',4:'img/aqua.jpg',5:'img/hero.jpg'};
+  const BANNER = {1:'img/kouri.jpg',2:'img/hero2.jpg',3:'img/day3-shureimon-clean.webp',4:'img/aqua.jpg',5:'img/hero.jpg'};
   if (!window._itDay) window._itDay = 1;
   el.innerHTML = `<div class="day-tabs">${ITINERARY.map(d => `<button class="${d.day===window._itDay?'active':''}" onclick="window._itDay=${d.day};renderItinerary()"> <strong>Day ${d.day}</strong><small>${d.date.slice(0,4)}</small></button>`).join('')}</div>` + ITINERARY.map(day => `
     <div class="day-block ${day.day===window._itDay?'':'hidden'}">

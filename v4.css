@@ -15,3 +15,9 @@
 .day-banner-frame[data-day="3"]::before{content:"";position:absolute;inset:-24px;background-image:var(--banner-image);background-size:cover;background-position:center 48%;filter:blur(24px) brightness(.67);z-index:-1}
 .day-banner-frame[data-day="3"] .day-banner{object-fit:contain;object-position:center;filter:none}
 @media(max-width:760px){.day-banner-frame{aspect-ratio:16/9;max-height:300px;border-radius:10px}.day-banner-frame .day-banner{height:100%;width:100%}.day-banner-frame[data-day="3"]::before{filter:blur(18px) brightness(.72)}}
+
+/* Day 3: landscape Shureimon photo, retouched from original travel photograph. */
+.day-banner-frame[data-day="3"]{aspect-ratio:2.55/1;max-height:440px;background:#e1e6df;--focus:43%}
+.day-banner-frame[data-day="3"]::before{content:none}
+.day-banner-frame[data-day="3"] .day-banner{object-fit:cover;object-position:center 43%}
+@media(max-width:760px){.day-banner-frame[data-day="3"]{aspect-ratio:16/9;max-height:300px}}

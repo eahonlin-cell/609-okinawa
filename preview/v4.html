@@ -824,6 +824,13 @@
 .day-banner-frame[data-day="3"] .day-banner{object-fit:contain;object-position:center;filter:none}
 @media(max-width:760px){.day-banner-frame{aspect-ratio:16/9;max-height:300px;border-radius:10px}.day-banner-frame .day-banner{height:100%;width:100%}.day-banner-frame[data-day="3"]::before{filter:blur(18px) brightness(.72)}}
 </style>
+<style>
+/* Day 3: landscape Shureimon photo, retouched from original travel photograph. */
+.day-banner-frame[data-day="3"]{aspect-ratio:2.55/1;max-height:440px;background:#e1e6df;--focus:43%}
+.day-banner-frame[data-day="3"]::before{content:none}
+.day-banner-frame[data-day="3"] .day-banner{object-fit:cover;object-position:center 43%}
+@media(max-width:760px){.day-banner-frame[data-day="3"]{aspect-ratio:16/9;max-height:300px}}
+</style>
 </head>
 <body>
 <header class="mobile-head"><button class="brand-button" onclick="showSection('home')"><b>609</b><span>OKINAWA / 2027</span></button><button class="mobile-account" onclick="currentUser?confirmLogout():openAuth()" aria-label="成員登入或登出"><span data-icon="user"></span><span id="mobile-account-label">登入</span></button></header>
@@ -2287,7 +2294,7 @@ function updateAuthUI() {
 // ── ITINERARY ──
 function renderItinerary() {
   const el = document.getElementById('itinerary-container');
-  const BANNER = {1:'../img/kouri.jpg',2:'../img/hero2.jpg',3:'../img/shuri.jpg',4:'../img/aqua.jpg',5:'../img/hero.jpg'};
+  const BANNER = {1:'../img/kouri.jpg',2:'../img/hero2.jpg',3:'../img/day3-shureimon-clean.webp',4:'../img/aqua.jpg',5:'../img/hero.jpg'};
   if (!window._itDay) window._itDay = 1;
   el.innerHTML = `<div class="day-tabs">${ITINERARY.map(d => `<button class="${d.day===window._itDay?'active':''}" onclick="window._itDay=${d.day};renderItinerary()"> <strong>Day ${d.day}</strong><small>${d.date.slice(0,4)}</small></button>`).join('')}</div>` + ITINERARY.map(day => `
     <div class="day-block ${day.day===window._itDay?'':'hidden'}">

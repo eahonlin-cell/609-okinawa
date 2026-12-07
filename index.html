@@ -2268,7 +2268,7 @@ function renderItinerary() {
   if (!window._itDay) window._itDay = 1;
   el.innerHTML = `<div class="day-tabs">${ITINERARY.map(d => `<button class="${d.day===window._itDay?'active':''}" onclick="window._itDay=${d.day};renderItinerary()"> <strong>Day ${d.day}</strong><small>${d.date.slice(0,4)}</small></button>`).join('')}</div>` + ITINERARY.map(day => `
     <div class="day-block ${day.day===window._itDay?'':'hidden'}">
-      <img class="day-banner" src="${BANNER[day.day]}" alt="Day ${day.day}" loading="lazy">
+      <figure class="day-banner-frame" data-day="${day.day}" style="--banner-image:url('${BANNER[day.day]}')"><img class="day-banner" src="${BANNER[day.day]}" alt="${esc(day.theme)}" loading="lazy" decoding="async"></figure>
       <div class="day-card">
       <div class="day-header" style="background:${day.color}">
         <div>

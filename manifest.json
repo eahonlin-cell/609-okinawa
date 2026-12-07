@@ -2,12 +2,12 @@
   "name": "609 沖繩 2刷 2027",
   "short_name": "609 沖繩",
   "description": "609 班級沖繩二刷 2027 行程規劃",
-  "start_url": "/609-okinawa/",
-  "scope": "/609-okinawa/",
+  "start_url": "./",
+  "scope": "./",
   "display": "standalone",
   "orientation": "portrait-primary",
-  "theme_color": "#0096C7",
-  "background_color": "#FFFCF7",
+  "theme_color": "#163d43",
+  "background_color": "#f7f4ed",
   "lang": "zh-TW",
   "icons": [
     {
@@ -26,17 +26,17 @@
   "shortcuts": [
     {
       "name": "行程",
-      "url": "/609-okinawa/#itinerary",
+      "url": "./#itinerary",
       "description": "查看完整行程"
     },
     {
       "name": "路線圖",
-      "url": "/609-okinawa/#tripmap",
+      "url": "./#tripmap",
       "description": "景點路線地圖"
     },
     {
       "name": "相簿",
-      "url": "/609-okinawa/#album",
+      "url": "./#album",
       "description": "旅行相簿"
     }
   ]
